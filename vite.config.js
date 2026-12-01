@@ -35,6 +35,7 @@ export default defineConfig({
         main: resolve(__dirname, "index.html"),
         thankful: resolve(__dirname, "thankful/index.html"),
         privacy: resolve(__dirname, "privacy/index.html"),
+        terms: resolve(__dirname, "terms/index.html"),
         rcapapp: resolve(__dirname, "app/index.html"),
         georgiagoal: resolve(__dirname, "georgia-goal/index.html"),
         littleboo: resolve(__dirname, "little-boo/index.html"),

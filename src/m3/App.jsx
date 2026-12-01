@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { withUploadPermission } from '../shared/uploadPermission.js';
 import {
   VAULT, DAY, SITE, ASK, SHOT_LIST, MAX_BATCH, CONTACT,
   todayISO, msUntilNextDay, acceptsUploads, fmtDate, fmtTime, fmtWhen, plural, fmtBytes,
@@ -359,8 +360,10 @@ function EventPage({ ctx, slug }) {
 
   const drop = useWindowDropTarget((files) => {
     if (!event || !files.length) return;
-    ctx.startUpload(event, files.slice(0, MAX_BATCH));
-    if (files.length > MAX_BATCH) ctx.toast(`Kept the first ${MAX_BATCH}. Drop the rest after.`);
+    withUploadPermission(() => {
+      ctx.startUpload(event, files.slice(0, MAX_BATCH));
+      if (files.length > MAX_BATCH) ctx.toast(`Kept the first ${MAX_BATCH}. Drop the rest after.`);
+    });
   }, !!event && acceptsUploads(event, today) && ctx.sheet == null);
 
   const teams = useMemo(() => {
@@ -709,7 +712,7 @@ function UploadSheet({ ctx, event: initial, initialFiles, onClose }) {
             </label>
           )}
           <input ref={input} type="file" accept="image/*,video/*" multiple hidden onChange={pick} />
-          <button className={`drop-zone ${drop.over ? 'over' : ''}`} onClick={() => input.current?.click()}>
+          <button className={`drop-zone ${drop.over ? 'over' : ''}`} onClick={() => withUploadPermission(() => input.current?.click())}>
             <b>{files.length ? `${plural(files.length, 'file')} picked` : 'Choose photos or videos'}</b>
             <span>{files.length ? 'Tap to add more' : `Up to ${MAX_BATCH} at a time. On a computer, drop a folder here.`}</span>
           </button>

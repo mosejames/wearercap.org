@@ -1,4 +1,5 @@
 import { Trophy, ListChecks, Link2, SlidersHorizontal, Camera, MessageSquare, GraduationCap, CalendarDays, Heart, ImagePlus, Sparkles } from 'lucide-react';
+import { withUploadPermission } from '../shared/uploadPermission.js';
 import { CapsuleShareAdmin } from './CapsuleShareAdmin.jsx';
 import Brand from '../components/Brand.jsx';
 import { sortGallery } from './gallerySort.js';
@@ -381,14 +382,14 @@ export function UploadSheet({ event, profile, initialFiles, onClose, onDone }) {
   const uploadFiles = quality === 'smaller' && optimized ? optimized : files;
 
   // One funnel for all three ways in: the picker, a drop, a paste.
-  const take = useCallback((list) => {
+  const take = useCallback((list) => withUploadPermission(() => {
     const hasExternalVideos = externalVideos && (list || []).some(isVideo);
     const ok = (list || []).filter(f => droppable(f) && (!externalVideos || !isVideo(f)));
     if (!ok.length) { setErr(externalVideos ? 'Choose photos here. Use the Dropbox button for videos.' : 'Choose photos or MP4, MOV, or WebM videos.'); return; }
     setErr(hasExternalVideos ? 'Your photos are ready below. Use the Dropbox button to upload your videos separately.' : ok.length > MAX_BATCH ? `First ${MAX_BATCH} taken. Add the rest in another round.` : '');
     setFiles(ok.slice(0, MAX_BATCH));
     setOptimized(null); setOptimizationNotes([]);
-  }, [externalVideos]);
+  }), [externalVideos]);
 
   const pick = (e) => take(Array.from(e.target.files || []));
 
@@ -430,7 +431,7 @@ export function UploadSheet({ event, profile, initialFiles, onClose, onDone }) {
           </>}
           {!VIDEO_UPLOADS[event.slug] && <p className="lede">Choose photos or videos, up to 50 MB each. MP4, MOV, and WebM videos are supported when your browser can read them. H.264 MP4 works best across devices. {IS_SCHOOL ? 'Photos are automatically resized for crisp viewing and sharing. Your phone’s originals stay untouched.' : 'Photos keep their originals.'} Videos use the quality you choose below.</p>}
           <input ref={inputRef} type="file" accept={externalVideos ? 'image/*,.heic,.heif' : 'image/*,video/mp4,video/quicktime,video/webm,.heic,.heif,.mp4,.mov,.webm'} multiple hidden onChange={pick} />
-          <button className="dz" disabled={optimizing} onClick={() => inputRef.current?.click()}>
+          <button className="dz" disabled={optimizing} onClick={() => withUploadPermission(() => inputRef.current?.click())}>
             <span className="dz-icon">{I.plus}</span>
             <b>{files.length ? `${plural(files.length, 'file')} ready · change` : externalVideos ? 'Choose photos' : 'Choose photos or videos'}</b>
             <span className="dz-sub desk">or drag them here. A whole folder works.</span>

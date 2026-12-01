@@ -1,4 +1,5 @@
 import Brand from '../components/Brand.jsx';
+import { withUploadPermission } from '../shared/uploadPermission.js';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
   SITE, ROUNDS, CURRENT, HOUSES, UNSORTED, CLASSES, RELATIONS, WORDS,
@@ -277,7 +278,7 @@ function EntryFields({ form }) {
           ))}
           {media.length < 10 && (
             <button type="button" className="upl" disabled={uploading}
-                    onClick={() => fileRef.current?.click()}>{uploading ? '…' : '+'}</button>
+                    onClick={() => withUploadPermission(() => fileRef.current?.click())}>{uploading ? '…' : '+'}</button>
           )}
         </div>
         <input ref={fileRef} type="file" accept="image/*,video/*" multiple hidden onChange={pick} />
@@ -453,7 +454,7 @@ function MadLib({ form }) {
           {media.length < 10 && (
             <>
               <button type="button" className="upl" disabled={uploading}
-                      onClick={() => fileRef.current?.click()}>{uploading ? '…' : '+'}</button>
+                      onClick={() => withUploadPermission(() => fileRef.current?.click())}>{uploading ? '…' : '+'}</button>
               {media.length === 0 && <span className="ml-uplhint">Add a photo, video, or selfie</span>}
             </>
           )}
