@@ -63,7 +63,7 @@ export function withUploadPermission(open) {
         <li>They may show children. Other families and volunteers can see them, and some galleries are public.</li>
         <li>You can remove your uploads, or ask us at <a href="mailto:hello@wearercap.org">hello@wearercap.org</a>.</li>
       </ul>
-      <label><input type="checkbox" class="rcap-perm-check"/> I have permission to share what I upload, and I agree to the <a href="/terms/" target="_blank" rel="noopener">terms</a>.</label>
+      <label><input type="checkbox" class="rcap-perm-check"/><span>I have permission to share what I upload, and I agree to the <a href="/terms/" target="_blank" rel="noopener">terms</a>.</span></label>
       <div class="rcap-perm-row">
         <button type="button" class="rcap-perm-cancel">Not now</button>
         <button type="button" class="rcap-perm-ok" disabled>I agree</button>
