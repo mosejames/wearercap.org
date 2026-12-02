@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Executive Board Meeting: December 1, 2026 | RCAP</title>
+<meta name="description" content="RCAP Executive Board meeting: Holiday Decor thank-yous, Fall Raffle results, and planning Friday's live drawing.">
+<meta property="og:title" content="Executive Board Meeting: December 1, 2026">
+<meta property="og:description" content="Holiday Decor thank-yous, Fall Raffle results, and planning Friday's live drawing.">
+<meta property="og:image" content="https://wearercap.org/presentations/executive-board-december-1-2026/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=Newsreader:ital,wght@1,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, a short board meeting deck matching the Nov 4 RCAP decks
+   IDEA the RCAP meeting deck: navy and paper slides, heavy uppercase titles, gold kicker
+   PICTURE the raffle total climbing on its own slide, beside last two years
+   COLOUR navy #0f1a3a, paper #faf4ea, gold #f7a81c, orange #f26a1b
+   TYPE Archivo 900 display + Archivo, Newsreader italic for the tagline
+   LAYOUT one slide per screen, sideways snap, nav bar at bottom; phone stacks */
+:root{color-scheme:light;--navy:#0f1a3a;--paper:#faf4ea;--gold:#f7a81c;--orange:#f26a1b;--ink:#1a2a56;--rust:#bb4b11}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--navy);color:var(--paper);font:17px/1.45 Archivo,Arial,sans-serif;overflow:hidden}
+.deck{display:flex;height:calc(100% - 64px - env(safe-area-inset-bottom,0px));overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.s{flex:0 0 100%;height:100%;scroll-snap-align:start;position:relative;overflow-y:auto;display:flex;flex-direction:column;justify-content:center;gap:clamp(14px,2.4vh,30px);padding-block:clamp(28px,6vh,80px) clamp(48px,8vh,90px);padding-left:max(6vw,16px,env(safe-area-inset-left,0px));padding-right:max(6vw,16px,env(safe-area-inset-right,0px))}
+.dark{background:var(--navy);color:#fffdf8}
+.light{background:var(--paper);color:var(--ink)}
+.k{font-size:clamp(13px,1.4vw,19px);font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:0}
+.light .k{color:var(--rust)}
+h1,h2{font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:1.02;margin:0}
+h1{font-size:clamp(40px,8vw,120px)}
+h2{font-size:clamp(30px,5vw,72px)}
+.tag{font-family:Newsreader,Georgia,serif;font-style:italic;font-weight:500;color:var(--gold);font-size:clamp(26px,3.6vw,52px);margin:0}
+.big{font-size:clamp(20px,2.4vw,34px);margin:0;max-width:30em}
+.lead{font-family:Newsreader,Georgia,serif;font-style:italic;font-size:clamp(20px,2.4vw,32px);margin:0}
+.foot{position:absolute;left:max(6vw,16px);bottom:clamp(14px,3vh,30px);font-size:14px;opacity:.7;margin:0}
+.mark{position:absolute;right:max(6vw,16px);bottom:clamp(10px,2.6vh,26px);font-weight:900;font-size:22px;letter-spacing:.04em;color:var(--gold)}
+.light .mark{color:var(--navy)}
+.agenda{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18em),1fr));gap:clamp(10px,2vh,22px) 48px;max-width:1300px}
+.agenda p{margin:0;font-size:clamp(20px,2.4vw,34px);display:flex;gap:18px}
+.agenda b{color:var(--rust);font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end}
+.total{font-size:clamp(64px,13vw,190px);font-weight:900;line-height:.9;letter-spacing:-.03em;color:var(--gold);white-space:nowrap;font-variant-numeric:tabular-nums}
+.note{font-size:15px;opacity:.8;margin:0;max-width:34em}
+.bars{display:grid;gap:14px}
+.row{display:grid;grid-template-columns:4.2em minmax(0,1fr) 5.4em;gap:12px;align-items:center;font-size:16px}
+.track{height:34px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden}
+.fill{height:100%;width:0;background:rgba(255,253,248,.45);transition:width 1.2s ease}
+.row.now .fill{background:var(--gold)}
+.row span:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:16px;max-width:1300px}
+.card{border:1px solid rgba(26,42,86,.2);background:#fffdf8;border-radius:6px;padding:18px 20px}
+.dark .card{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.16)}
+.card h3{margin:0 0 6px;font-size:clamp(17px,1.6vw,22px);font-weight:800}
+.card p{margin:0;font-size:16px}
+.qs{display:grid;gap:10px;max-width:1100px;margin:0;padding:0;list-style:none}
+.qs button{all:unset;cursor:pointer;display:flex;gap:14px;align-items:center;width:100%;padding:12px 16px;border-radius:6px;border:1px solid rgba(255,255,255,.18);font-size:clamp(17px,1.8vw,24px);min-height:44px;box-sizing:border-box}
+.qs button:hover{background:rgba(255,255,255,.06)}
+.qs button:focus-visible{outline:2px solid var(--gold)}
+.qs i{flex:0 0 26px;height:26px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:15px;color:var(--navy)}
+.qs .done i{background:var(--gold)}
+.qs .done i::after{content:"\2713"}
+.qs .done span{opacity:.6}
+.vote{display:flex;flex-wrap:wrap;gap:12px}
+.vote button{font:800 18px Archivo,Arial,sans-serif;min-height:48px;padding:0 22px;border-radius:6px;border:2px solid var(--navy);background:transparent;color:var(--navy);cursor:pointer}
+.vote button[aria-pressed=true]{background:var(--navy);color:var(--paper)}
+.nav{position:fixed;left:0;right:0;bottom:0;height:calc(64px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);display:flex;align-items:center;justify-content:space-between;gap:12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));background:#0a1230;color:#fffdf8;border-top:1px solid rgba(255,255,255,.1)}
+.nav button{font:700 15px Archivo,Arial,sans-serif;min-height:44px;padding:0 18px;border-radius:6px;border:1px solid rgba(255,255,255,.25);background:transparent;color:inherit;cursor:pointer}
+.nav button:disabled{opacity:.35;cursor:default}
+.dots{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.dots button{width:12px;height:12px;min-height:0;padding:0;border-radius:50%;border:0;background:rgba(255,255,255,.3)}
+.dots button[aria-current=true]{background:var(--gold)}
+.count{font-size:14px;opacity:.7;white-space:nowrap}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19em),1fr));gap:14px;max-width:1400px}
+.q{margin:0;background:#fffdf8;border:1px solid rgba(26,42,86,.18);border-radius:6px;padding:16px 20px;animation:pop .5s ease both}
+.q blockquote{margin:0 0 8px;font-family:Newsreader,Georgia,serif;font-style:italic;font-size:clamp(18px,1.7vw,24px);line-height:1.3}
+.q figcaption{font-weight:800;font-size:15px;color:var(--rust)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:1100px}
+.facts div{border-top:3px solid var(--gold);padding-top:8px;display:grid}
+.facts b{font-size:clamp(30px,4vw,56px);font-weight:900;line-height:1;color:var(--gold);white-space:nowrap}
+.facts span{font-size:15px;opacity:.85}
+.q.ron{grid-column:1/-1;background:var(--navy);border-color:var(--navy);padding:22px 28px}
+.q.ron blockquote{font-size:clamp(28px,4vw,58px);line-height:1.1;color:var(--gold)}
+.q.ron figcaption{color:#fffdf8;font-size:18px}
+.bigq{margin:0;max-width:1200px;animation:pop .7s ease both}
+.bigq blockquote{margin:0 0 14px;font-family:Newsreader,Georgia,serif;font-style:italic;font-size:clamp(34px,5.6vw,84px);line-height:1.1;color:var(--gold)}
+.bigq figcaption{font-weight:800;font-size:clamp(18px,2vw,26px)}
+.dark .vote button{border-color:var(--gold);color:var(--gold)}
+@keyframes pop{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr);align-items:start}.count{display:none}.mark{display:none}}
+@media(prefers-reduced-motion:reduce){.fill{transition:none}.q,.bigq{animation:none}}
+</style>
+</head>
+<body>
+
+
+<main class="deck" id="deck">
+
+<section class="s dark" data-t="Cover">
+  <p class="k">Ron Clark Academy Parents · 2026–27</p>
+  <h1>Executive<br>Board Meeting</h1>
+  <p class="tag">We Are RCAP.</p>
+  <p class="big">Tuesday, December 1, 2026<br>8:00 PM Eastern · RCA Parents Zoom</p>
+  <p class="foot">RCAP Executive Board · December 1, 2026</p><span class="mark">RCAP</span>
+</section>
+
+<section class="s light" data-t="Agenda">
+  <p class="k">A short one tonight</p>
+  <h2>Tonight’s agenda</h2>
+  <div class="agenda">
+    <p><b>01</b>Welcome back and a win</p>
+    <p><b>02</b>Fall Raffle final numbers</p>
+    <p><b>03</b>How Friday’s live drawing will work</p>
+    <p><b>04</b>Wednesday family email</p>
+  </div>
+  <p class="note">Nothing tonight needs a vote. Items 02 and 03 were added by Crystal.</p>
+  <p class="foot">RCAP Executive Board · December 1, 2026</p><span class="mark">RCAP</span>
+</section>
+
+<section class="s dark" data-t="Welcome">
+  <p class="k">01 · Welcome</p>
+  <h2>Welcome back</h2>
+  <p class="lead">Hope y’all had an amazing holiday full of family and love.</p>
+  <p class="big">One quick win from each of us to start.</p>
+  <p class="foot">RCAP Executive Board · December 1, 2026</p><span class="mark">RCAP</span>
+</section>
+
+<section class="s light" data-t="Holiday Decor">
+  <p class="k">01 · A win to start</p>
+  <h2>The school is talking<br>about Holiday Decor</h2>
+  <div class="quotes" id="quotes">
+    <figure class="q" hidden><blockquote>I walked in this morning, and the school looks absolutely amazing! And my office is GORGEOUS!</blockquote><figcaption>Yolanda Boyd</figcaption></figure>
+    <figure class="q" hidden><blockquote>It looks so warm and cozy, sparkling and festive! The perfect way to walk back into school this week!</blockquote><figcaption>Carrie-Jo Wallace</figcaption></figure>
+    <figure class="q" hidden><blockquote>Absolutely gawgeous! And the personalized touches just take it to the next level. Beautiful work to set the season in motion.</blockquote><figcaption>Susan Barnes</figcaption></figure>
+    <figure class="q" hidden><blockquote>THE DECORATIONS ARE ABSOLUTELY STUNNING!!! Thank you all so much for creating such beauty and joy!!!</blockquote><figcaption>Ashalii Miree</figcaption></figure>
+    <figure class="q" hidden><blockquote>Absolutely gorgeous, everyone. So warm and welcoming; thank you so much for all the planning, organizing, and putting up of the beautiful decorations throughout the school.</blockquote><figcaption>Paula Williams</figcaption></figure>
+    <figure class="q ron" hidden><blockquote>It was an EPIC job!! The school is more gorgeous than ever!!</blockquote><figcaption>Ron Clark, on the RCA Instagram post</figcaption></figure>
+  </div>
+  <div class="vote"><button id="showq">Show the first one</button></div>
+  <p class="note">Staff quotes from replies to “The Holiday Decorating Crew Understood the Assignment,” Nov 30.</p>
+  <p class="foot">RCAP Executive Board · December 1, 2026</p><span class="mark">RCAP</span>
+</section>
+
+<section class="s dark" data-t="Numbers" id="numbers">
+  <p class="k">02 · Added by Crystal</p>
+  <h2>Congratulations,<br>Raffle team</h2>
+  <p class="lead">Our biggest Fall Raffle yet.</p>
+  <div class="two">
+    <div>
+      <div class="total" id="total">$0</div>
+      <p class="big" style="margin-top:12px">raised for the teachers and staff who pour into our kids</p>
+    </div>
+    <div class="bars" id="bars"></div>
+  </div>
+  <p class="note">About $25,000, from Ashley’s Nov 16 update. Final figures, top families, top house and top class come from Ashley once Zeffy’s export is fixed. Thank you to Ashley, Brittany, Jamelia and the whole committee.</p>
+  <p class="foot">RCAP Executive Board · December 1, 2026</p><span class="mark">RCAP</span>
+</section>
+
+<section class="s dark" data-t="Questions">
+  <p class="k">03 · Friday, December 4</p>
+  <h2>What does the drawing<br>look like?</h2>
+  <div class="facts">
+    <div><b>6 min</b><span>during the boys’ game</span></div>
+    <div><b>17–19</b><span>prizes on the Nov 13 list</span></div>
+    <div><b>~$25K</b><span>in tickets sold</span></div>
+  </div>
+  <ul class="qs" id="qs">
+    <li><button><i></i><span>Are we giving out every prize in those 6 minutes?</span></button></li>
+    <li><button><i></i><span>If not, are some prizes pulled before the game, or after?</span></button></li>
+    <li><button><i></i><span>How is each winner drawn from the ticket pool?</span></button></li>
+    <li><button><i></i><span>Is the drawing being recorded?</span></button></li>
+    <li><button><i></i><span>Who is leading it? Mose will not be.</span></button></li>
+    <li><button><i></i><span>What about families at home?</span></button></li>
+  </ul>
+  <p class="note">Prize count: 17 items, or 18 to 19 if the two Black Coffee bundles and two Beyond BBQ cards go out separately. Tap a question once it’s covered.</p>
+  <p class="foot">RCAP Executive Board · December 1, 2026</p><span class="mark">RCAP</span>
+</section>
+
+<section class="s light" data-t="Wednesday">
+  <p class="k">04 · Family email</p>
+  <h2>Do we send something<br>this Wednesday?</h2>
+  <div class="vote" id="vote">
+    <button aria-pressed="false">Send</button>
+    <button aria-pressed="false">Skip</button>
+    <button aria-pressed="false">Not sure</button>
+  </div>
+  <div class="grid3">
+    <div class="card"><h3>Fri, Dec 4</h3><p>First home game and the live drawing.</p></div>
+    <div class="card"><h3>Thank you</h3><p>To families for the Fall Raffle.</p></div>
+    <div class="card"><h3>Coming up</h3><p>Open House Dec 10. Homecoming Week Dec 14 to 18.</p></div>
+  </div>
+  <p class="note">No ideas were added to the pre-planning doc. These are possible topics only.</p>
+  <p class="foot">RCAP Executive Board · December 1, 2026</p><span class="mark">RCAP</span>
+</section>
+
+<section class="s dark" data-t="Close">
+  <p class="k">Ron Clark Academy Parents</p>
+  <h1>We Are RCAP.</h1>
+  <p class="tag">Thank you for showing up for our families.</p>
+  <p class="big">Next meeting: Tuesday, December 15 · 8:00 PM Eastern</p>
+  <p class="foot">RCAP Executive Board · December 1, 2026</p><span class="mark">RCAP</span>
+</section>
+
+</main>
+
+<nav class="nav">
+  <button id="prev" aria-label="Previous slide">Back</button>
+  <div class="dots" id="dots"></div>
+  <span class="count" id="count"></span>
+  <button id="next" aria-label="Next slide">Next</button>
+</nav>
+
+<script>
+{
+const deck=document.getElementById('deck');
+const slides=[...deck.querySelectorAll('.s')];
+const dots=document.getElementById('dots');
+const count=document.getElementById('count');
+const prev=document.getElementById('prev');
+const next=document.getElementById('next');
+let cur=0;
+dots.innerHTML=slides.map((s,i)=>'<button aria-label="Slide '+(i+1)+': '+s.dataset.t+'"></button>').join('');
+const dotEls=[...dots.children];
+const go=i=>{i=Math.max(0,Math.min(slides.length-1,i));slides[i].scrollIntoView({behavior:'smooth',inline:'start',block:'nearest'})};
+dotEls.forEach((d,i)=>d.onclick=()=>go(i));
+prev.onclick=()=>go(cur-1);
+next.onclick=()=>go(cur+1);
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();go(cur+1)}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1)}
+});
+const data=[{y:'2024',v:20836},{y:'2025',v:20000,l:'$20,000+'},{y:'2026',v:25000,l:'~$25,000',now:1}];
+const max=25000;
+document.getElementById('bars').innerHTML=data.map(d=>'<div class="row'+(d.now?' now':'')+'"><span>'+d.y+'</span><div class="track"><div class="fill" data-w="'+(d.v/max*100)+'"></div></div><span>'+(d.l||'$'+d.v.toLocaleString())+'</span></div>').join('');
+const total=document.getElementById('total');
+let played=false;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const play=()=>{
+  if(played)return;played=true;
+  document.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%');
+  if(reduce){total.textContent='$25,000';return}
+  const t0=performance.now();
+  const step=t=>{const p=Math.min(1,(t-t0)/1400);const e=1-(1-p)**3;total.textContent='$'+Math.round(25000*e).toLocaleString();if(p<1)requestAnimationFrame(step)};
+  requestAnimationFrame(step);
+};
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  cur=slides.indexOf(e.target);
+  dotEls.forEach((d,i)=>d.setAttribute('aria-current',i===cur));
+  count.textContent=(cur+1)+' / '+slides.length;
+  prev.disabled=cur===0;next.disabled=cur===slides.length-1;
+  if(e.target.id==='numbers')play();
+}),{root:deck,threshold:.6});
+slides.forEach(s=>io.observe(s));
+document.querySelectorAll('#qs button').forEach(b=>b.onclick=()=>b.classList.toggle('done'));
+const qs=[...document.querySelectorAll('#quotes .q')];
+const showq=document.getElementById('showq');
+showq.onclick=()=>{const n=qs.find(q=>q.hidden);if(n)n.hidden=false;const left=qs.filter(q=>q.hidden).length;if(!left){showq.parentElement.hidden=true}else{showq.textContent='Show the next one ('+left+' left)'}};
+const vb=[...document.querySelectorAll('#vote button')];
+vb.forEach(b=>b.onclick=()=>vb.forEach(x=>x.setAttribute('aria-pressed',x===b&&x.getAttribute('aria-pressed')!=='true')));
+}
+</script>
+
+</body>
+</html>
