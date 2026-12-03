@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dragon Pit 101 | RCAP</title>
-<meta name="description" content="How RCA shows up at games. Five cards, one swipe each.">
+<meta name="description" content="How RCA shows up at games. Swipe through the cards.">
 <meta property="og:title" content="Dragon Pit 101">
 <meta property="og:description" content="How RCA shows up at games. Swipe all five.">
 <meta property="og:image" content="https://wearercap.org/dragon-pit/card1.jpg">
@@ -35,17 +35,20 @@ nav button.arrow:disabled{opacity:.3;cursor:default}
 .dots button[aria-current="true"]{background:var(--gold);width:26px;border-radius:5px}
 .foot{text-align:center;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#9fb0d8;font-weight:700;padding:0 16px 14px}
 .foot a{color:var(--gold);text-decoration:none}
-.more{max-width:980px;margin:0 auto;padding:28px 16px 10px;text-align:center}
-.more h2{margin:4px 0 10px;font-weight:900;font-size:clamp(24px,5.5vw,34px);line-height:1.05;text-transform:uppercase;letter-spacing:-.5px}
-.more h2 span{color:var(--gold)}
-.lede{margin:0 auto 18px;max-width:520px;font-size:16px;line-height:1.45;color:#d6def2}
-.lede a,.credit a{color:var(--gold);text-decoration:none;font-weight:700}
-.reels{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;scrollbar-width:none;justify-content:flex-start}
-.reels::-webkit-scrollbar{display:none}
-.reels a{flex:0 0 28%;max-width:150px;scroll-snap-align:start;color:var(--paper);text-decoration:none;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
-.reels img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:12px;border:2px solid rgba(247,168,28,.5);margin-bottom:6px}
-.credit{font-size:13px;color:#9fb0d8;margin:6px 0 0}
-@media (min-width:700px){.reels{justify-content:center}.reels a{flex-basis:150px}}
+.gc{container-type:inline-size;position:relative;background:#1c2b58;border-radius:6%/4%;box-shadow:0 18px 50px rgba(0,0,0,.45);display:flex;flex-direction:column;padding:7% 7% 6%;overflow:hidden;width:337px;height:506px}
+.gc .pill{align-self:flex-start;background:#121d3f;color:var(--paper);font-weight:900;font-size:4.2cqw;letter-spacing:.25em;padding:2.2cqw 4cqw;border-radius:99px}
+.gc .pill b{color:var(--gold)}
+.gc .kk{color:var(--gold);font-weight:800;font-size:3.6cqw;letter-spacing:.3em;text-transform:uppercase;margin:5cqw 0 1cqw}
+.gc h2{margin:0;font-weight:900;font-size:9.5cqw;line-height:.95;text-transform:uppercase;letter-spacing:-.02em}
+.gc .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.6cqw;margin:4.5cqw 0 0;flex:1;min-height:0;align-content:center}
+.gc .grid>a{display:block;border-radius:3cqw;overflow:hidden;border:.6cqw solid rgba(247,168,28,.6);aspect-ratio:3/4;background:#0d1530}
+.gc .grid img{display:block;width:100%;height:100%;object-fit:cover}
+.gc .thx{border-radius:3cqw;background:var(--gold);color:#1a1613;padding:3cqw;display:flex;flex-direction:column;justify-content:center;aspect-ratio:3/4;font-size:3.2cqw;line-height:1.25;font-weight:700}
+.gc .thx strong{display:block;font-weight:900;font-size:4.2cqw;line-height:1.05;text-transform:uppercase;margin-bottom:2cqw}
+.gc .thx a{color:#1a1613;font-weight:900;text-decoration:underline}
+.gc .ft{display:flex;justify-content:space-between;align-items:center;margin-top:4cqw}
+.gc .ft img{height:7cqw;width:auto}
+.gc .ft span{color:var(--orange);font-weight:900;font-size:3.6cqw;letter-spacing:.25em}
 @media (min-width:900px){.slide img{max-height:calc(100svh - 190px)}}
 </style>
 </head>
@@ -56,30 +59,31 @@ nav button.arrow:disabled{opacity:.3;cursor:default}
   <h1>Dragon Pit <span>101</span></h1>
 </header>
 <main class="track" id="track" aria-label="Dragon Pit 101 cards" tabindex="0">
-  <div class="slide"><img src="card1.jpg" width="800" height="1200" alt="Card 1 of 5. We cheer. We never boo. Our noise is for lifting people up. Every bit of it."></div>
-  <div class="slide"><img src="card2.jpg" width="800" height="1200" alt="Card 2 of 5. We cheer for everybody. A great play is a great play. Both benches, every player." loading="lazy"></div>
-  <div class="slide"><img src="card3.jpg" width="800" height="1200" alt="Card 3 of 5. No Miss it, no negative chants." loading="lazy"></div>
-  <div class="slide"><img src="card4.jpg" width="800" height="1200" alt="Card 4 of 5. Refs get respect." loading="lazy"></div>
-  <div class="slide"><img src="card5.jpg" width="800" height="1200" alt="Card 5 of 5. We stay classy." loading="lazy"></div>
+  <div class="slide"><img src="card1.jpg" width="800" height="1200" alt="Card 1 of 6. We cheer. We never boo. Our noise is for lifting people up. Every bit of it."></div>
+  <div class="slide"><img src="card2.jpg" width="800" height="1200" alt="Card 2 of 6. We cheer for everybody. A great play is a great play. Both benches, every player." loading="lazy"></div>
+  <div class="slide"><img src="card3.jpg" width="800" height="1200" alt="Card 3 of 6. No Miss it, no negative chants." loading="lazy"></div>
+  <div class="slide"><img src="card4.jpg" width="800" height="1200" alt="Card 4 of 6. Refs get respect." loading="lazy"></div>
+  <div class="slide"><img src="card5.jpg" width="800" height="1200" alt="Card 5 of 6. We stay classy." loading="lazy"></div>
+  <div class="slide"><div class="gc" id="gc" role="group" aria-label="Card 6 of 6. Game night clips">
+    <span class="pill"><b>06</b> / 06</span>
+    <p class="kk">Dragon Pit 101</p>
+    <h2>Game night.</h2>
+    <div class="grid">
+      <a href="https://www.instagram.com/p/DUdei_ajg2D/" aria-label="Watch: warmups"><img src="game1.jpg" alt="Middle school boys warming up on the RCA court." loading="lazy"></a>
+      <a href="https://www.instagram.com/p/DRXBH_nETNa/" aria-label="Watch: the tunnel"><img src="game2.jpg" alt="Students form a tunnel of high fives as a player runs out." loading="lazy"></a>
+      <a href="https://www.instagram.com/p/DRXcj8kDtLR/" aria-label="Watch: cheer walk-in"><img src="game3.jpg" alt="Cheerleaders on their first game walk-in." loading="lazy"></a>
+      <a href="https://www.instagram.com/p/DSL_rnqjjY6/" aria-label="Watch: the mamas walk-in"><img src="game4.jpg" alt="RCA moms do their own walk-in at a game." loading="lazy"></a>
+      <a href="https://www.instagram.com/p/DTl1-scDsb4/" aria-label="Watch: drumline"><img src="game5.jpg" alt="The RCA drumline plays courtside." loading="lazy"></a>
+      <div class="thx"><strong>Thank you, Mrs. Smith.</strong>For capturing the magic. More at <a href="https://www.instagram.com/aujahuna_/">@aujahuna_</a></div>
+    </div>
+    <div class="ft"><img src="/brand/rcap-reversed.svg" alt="RCAP"><span>GO DRAGONS</span></div>
+  </div></div>
 </main>
 <nav>
   <button class="arrow" id="prev" aria-label="Previous card">&larr;</button>
   <div class="dots" id="dots"></div>
   <button class="arrow" id="next" aria-label="Next card">&rarr;</button>
 </nav>
-</section>
-<section class="more" aria-labelledby="more-h">
-  <p class="k">Game night</p>
-  <h2 id="more-h">This is how we do <span>basketball</span></h2>
-  <p class="lede">A huge thank you to <a href="https://www.instagram.com/aujahuna_/">Mrs. Smith</a> (@aujahuna_) on our RCA staff for capturing so much of the magic. Tap any clip to watch.</p>
-  <div class="reels">
-    <a href="https://www.instagram.com/p/DUdei_ajg2D/"><img src="game1.jpg" width="360" height="640" loading="lazy" alt="Middle school boys warming up on the RCA court."><span>Warmups</span></a>
-    <a href="https://www.instagram.com/p/DRXBH_nETNa/"><img src="game2.jpg" width="360" height="640" loading="lazy" alt="Students form a tunnel of high fives as a player runs out."><span>The tunnel</span></a>
-    <a href="https://www.instagram.com/p/DRXcj8kDtLR/"><img src="game3.jpg" width="360" height="640" loading="lazy" alt="Cheerleaders on their first game walk-in."><span>Cheer</span></a>
-    <a href="https://www.instagram.com/p/DSL_rnqjjY6/"><img src="game4.jpg" width="360" height="640" loading="lazy" alt="RCA moms do their own walk-in at a game."><span>The mamas</span></a>
-    <a href="https://www.instagram.com/p/DTl1-scDsb4/"><img src="game5.jpg" width="360" height="640" loading="lazy" alt="The RCA drumline plays courtside."><span>Drumline</span></a>
-  </div>
-  <p class="credit">Tunnel clip from Mrs. Bearden. Follow <a href="https://www.instagram.com/rcaparents/">@rcaparents</a> for more.</p>
 </section>
 <p class="foot">Go <a href="https://wearercap.org/">Blue Dragons</a></p>
 <script>
@@ -105,7 +109,10 @@ nav button.arrow:disabled{opacity:.3;cursor:default}
   next.onclick=function(){go(Math.min(slides.length-1,idx()+1))};
   track.addEventListener('scroll',function(){window.requestAnimationFrame(paint)},{passive:true});
   document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')next.onclick();if(e.key==='ArrowLeft')prev.onclick();});
-  window.addEventListener('resize',paint);
+  var gc=document.getElementById('gc'), ref=slides[0].querySelector('img');
+  function fit(){var r=ref.getBoundingClientRect(); if(r.width){gc.style.width=r.width+'px'; gc.style.height=r.height+'px';}}
+  ref.complete?fit():ref.addEventListener('load',fit);
+  window.addEventListener('resize',function(){fit();paint()});
   paint();
 })();
 </script>
