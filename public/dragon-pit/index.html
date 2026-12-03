@@ -16,8 +16,9 @@
 <style>
 :root{--navy:#1a2a56;--deep:#111c3c;--gold:#f7a81c;--orange:#f26a1b;--paper:#faf4ea}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%}
-body{background:var(--deep);color:var(--paper);font-family:Archivo,Arial,sans-serif;display:flex;flex-direction:column;min-height:100dvh;overflow:hidden}
+html,body{margin:0}
+body{background:var(--deep);color:var(--paper);font-family:Archivo,Arial,sans-serif;overflow-x:hidden}
+.hero{display:flex;flex-direction:column;height:100svh;min-height:560px}
 header{padding:max(16px,env(safe-area-inset-top)) 20px 6px;text-align:center}
 .k{color:var(--gold);font-weight:800;font-size:12px;letter-spacing:3px;text-transform:uppercase;margin:0}
 h1{margin:4px 0 0;font-weight:900;font-size:clamp(26px,6vw,40px);line-height:1;text-transform:uppercase;letter-spacing:-.5px}
@@ -34,10 +35,22 @@ nav button.arrow:disabled{opacity:.3;cursor:default}
 .dots button[aria-current="true"]{background:var(--gold);width:26px;border-radius:5px}
 .foot{text-align:center;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#9fb0d8;font-weight:700;padding:0 16px 14px}
 .foot a{color:var(--gold);text-decoration:none}
-@media (min-width:900px){.slide img{max-height:calc(100dvh - 190px)}}
+.more{max-width:980px;margin:0 auto;padding:28px 16px 10px;text-align:center}
+.more h2{margin:4px 0 10px;font-weight:900;font-size:clamp(24px,5.5vw,34px);line-height:1.05;text-transform:uppercase;letter-spacing:-.5px}
+.more h2 span{color:var(--gold)}
+.lede{margin:0 auto 18px;max-width:520px;font-size:16px;line-height:1.45;color:#d6def2}
+.lede a,.credit a{color:var(--gold);text-decoration:none;font-weight:700}
+.reels{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;scrollbar-width:none;justify-content:flex-start}
+.reels::-webkit-scrollbar{display:none}
+.reels a{flex:0 0 28%;max-width:150px;scroll-snap-align:start;color:var(--paper);text-decoration:none;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.reels img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:12px;border:2px solid rgba(247,168,28,.5);margin-bottom:6px}
+.credit{font-size:13px;color:#9fb0d8;margin:6px 0 0}
+@media (min-width:700px){.reels{justify-content:center}.reels a{flex-basis:150px}}
+@media (min-width:900px){.slide img{max-height:calc(100svh - 190px)}}
 </style>
 </head>
 <body>
+<section class="hero">
 <header>
   <p class="k">Blue Dragons basketball</p>
   <h1>Dragon Pit <span>101</span></h1>
@@ -54,7 +67,21 @@ nav button.arrow:disabled{opacity:.3;cursor:default}
   <div class="dots" id="dots"></div>
   <button class="arrow" id="next" aria-label="Next card">&rarr;</button>
 </nav>
-<p class="foot">Game nights on <a href="https://www.instagram.com/rcaparents/">@rcaparents</a> &middot; Go <a href="https://wearercap.org/">Blue Dragons</a></p>
+</section>
+<section class="more" aria-labelledby="more-h">
+  <p class="k">Game night</p>
+  <h2 id="more-h">This is how we do <span>basketball</span></h2>
+  <p class="lede">A huge thank you to <a href="https://www.instagram.com/aujahuna_/">Aujahuna Brown</a> on our RCA staff for capturing so much of the magic. Tap any clip to watch.</p>
+  <div class="reels">
+    <a href="https://www.instagram.com/p/DUdei_ajg2D/"><img src="game1.jpg" width="360" height="640" loading="lazy" alt="Middle school boys warming up on the RCA court."><span>Warmups</span></a>
+    <a href="https://www.instagram.com/p/DRXBH_nETNa/"><img src="game2.jpg" width="360" height="640" loading="lazy" alt="Students form a tunnel of high fives as a player runs out."><span>The tunnel</span></a>
+    <a href="https://www.instagram.com/p/DRXcj8kDtLR/"><img src="game3.jpg" width="360" height="640" loading="lazy" alt="Cheerleaders on their first game walk-in."><span>Cheer</span></a>
+    <a href="https://www.instagram.com/p/DSL_rnqjjY6/"><img src="game4.jpg" width="360" height="640" loading="lazy" alt="RCA moms do their own walk-in at a game."><span>The mamas</span></a>
+    <a href="https://www.instagram.com/p/DTl1-scDsb4/"><img src="game5.jpg" width="360" height="640" loading="lazy" alt="The RCA drumline plays courtside."><span>Drumline</span></a>
+  </div>
+  <p class="credit">Tunnel clip from Mrs. Bearden. Follow <a href="https://www.instagram.com/rcaparents/">@rcaparents</a> for more.</p>
+</section>
+<p class="foot">Go <a href="https://wearercap.org/">Blue Dragons</a></p>
 <script>
 (function(){
   var track=document.getElementById('track');
