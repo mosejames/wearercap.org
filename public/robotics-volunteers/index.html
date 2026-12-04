@@ -60,7 +60,7 @@
     </section>
     <section class="signup" id="signup" aria-labelledby="signup-title">
       <div class="section-head"><p class="kicker">Choose the time you can give</p><h2 id="signup-title">Sign up to help</h2><p>You’re welcome to help for part of the day—no need to commit to the full event. Share your available start and end times and we’ll plan around them.</p></div>
-      <form class="form" id="volunteer-form">
+      <p class="delivery-note" id="delivery-note" role="note"></p>\n      <form class="form" id="volunteer-form">
         <div class="fields">
           <div class="field"><label for="name">Name <span aria-hidden="true">*</span></label><input id="name" name="name" autocomplete="name" required placeholder="Your name"></div>
           <div class="field"><label for="email">Email <span aria-hidden="true">*</span></label><input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>
@@ -84,7 +84,7 @@
     // If no endpoint is configured, submission opens an email draft instead; nothing is stored by this page.
     const VOLUNTEER_FORM_ENDPOINT = "";
     const ORGANIZER_EMAIL = "hello@wearercap.org";
-    const organizerLink = document.getElementById("organizer-link");
+    const deliveryNote = document.getElementById("delivery-note");\n    const submitButton = document.querySelector("#volunteer-form button[type=submit]");\n    if (VOLUNTEER_FORM_ENDPOINT) {\n      deliveryNote.textContent = "Your signup will be sent to the event organizer when you submit.";\n      submitButton.innerHTML = "Send my signup <span aria-hidden=\\"true\\">→</span>";\n    } else {\n      deliveryNote.textContent = "No signup database is connected yet. This form opens an email draft to " + ORGANIZER_EMAIL + ". Your signup is complete only after you tap Send in your email app.";\n      submitButton.innerHTML = "Open email to sign up <span aria-hidden=\\"true\\">→</span>";\n    }\n    const organizerLink = document.getElementById("organizer-link");
     organizerLink.href = "mailto:" + ORGANIZER_EMAIL;
     organizerLink.textContent = ORGANIZER_EMAIL;
     const form = document.getElementById("volunteer-form");
