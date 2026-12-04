@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f0e8">
+  <meta name="description" content="Help welcome teams and guests at the December 5 RCA Robotics Competition. No robotics experience needed, and partial-day help is welcome.">
+  <title>Robotics Competition Volunteers | We Are RCAP</title>
+  <style>
+    :root{color-scheme:light;--ink:#172033;--muted:#525c6d;--paper:#f4f0e8;--card:#fffdf8;--navy:#172b56;--blue:#3f62ed;--yellow:#ffcf4a;--coral:#ee745d;--green:#34745d;--line:#dcd7cc;--focus:#132dff;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);line-height:1.55}a{color:inherit}button,input,select{font:inherit}.skip{position:absolute;left:-999px;top:1rem;background:#fff;padding:.7rem 1rem;z-index:20}.skip:focus{left:1rem}
+    .wrap{width:min(1080px,100% - 32px);margin:auto}.topbar{display:flex;align-items:center;justify-content:space-between;padding:18px 0}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:.85rem;letter-spacing:.09em;font-weight:850;color:var(--navy)}.mark{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--yellow);transform:rotate(-6deg)}.mark svg{transform:rotate(6deg)}.toplink{font-size:.9rem;font-weight:750;text-decoration-thickness:1.5px;text-underline-offset:4px}
+    .hero{position:relative;overflow:hidden;background:var(--navy);border-radius:30px;color:white;padding:clamp(28px,7vw,72px);min-height:440px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(220px,.8fr);align-items:center;gap:24px}.hero:before,.hero:after{content:"";position:absolute;pointer-events:none}.hero:before{width:270px;height:270px;border:2px solid rgba(255,255,255,.17);border-radius:50%;right:-60px;top:-100px}.hero:after{width:145px;height:145px;background:var(--coral);border-radius:34px;transform:rotate(22deg);right:95px;bottom:-92px}.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.76rem;font-weight:800;color:#d9e2ff;margin:0 0 16px}.hero h1{font-size:clamp(2.65rem,7.5vw,5.1rem);line-height:.99;letter-spacing:-.055em;max-width:640px;margin:0 0 20px}.hero-copy{font-size:clamp(1.05rem,2vw,1.22rem);color:#eef1fa;max-width:570px;margin:0}.hero-copy strong{color:var(--yellow)}.hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin-top:28px}.button{display:inline-flex;justify-content:center;align-items:center;gap:10px;min-height:52px;padding:13px 20px;border:0;border-radius:14px;background:var(--yellow);color:#1b2438;font-weight:850;text-decoration:none;box-shadow:0 3px 0 #d99f19}.button:hover{background:#ffdc78;transform:translateY(-1px)}.count{font-weight:750;color:#e1e6f6}.art{position:relative;z-index:1;display:grid;place-items:center;min-height:250px}.orbit{position:relative;width:205px;height:205px;border:2px dashed rgba(255,255,255,.55);border-radius:50%;display:grid;place-items:center;transform:rotate(-12deg)}.bot{width:120px;height:105px;border-radius:26px;background:var(--yellow);color:var(--navy);display:grid;place-items:center;box-shadow:12px 12px 0 var(--blue);transform:rotate(12deg)}.bot svg{width:70px;height:70px}.dot{position:absolute;width:23px;height:23px;border-radius:7px;background:var(--coral);right:1px;top:27px;transform:rotate(20deg)}.dot.two{background:#74c4a0;right:auto;left:6px;top:auto;bottom:18px;width:30px;height:30px}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 62px}.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}.stat b{display:block;font-size:1.4rem;color:var(--navy);line-height:1.2}.stat span{font-size:.88rem;color:var(--muted)}
+    section{scroll-margin-top:24px}.section{margin:0 0 58px}.section-head{max-width:690px;margin-bottom:22px}.kicker{color:var(--green);font-weight:850;text-transform:uppercase;letter-spacing:.12em;font-size:.75rem;margin:0 0 7px}.section h2{font-size:clamp(1.8rem,4vw,2.65rem);line-height:1.05;letter-spacing:-.035em;margin:0 0 10px;color:var(--navy)}.section-head>p:last-child{margin:0;color:var(--muted)}
+    .schedule{display:grid;grid-template-columns:1fr 1fr;gap:11px}.timecard{display:grid;grid-template-columns:105px 1fr;gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px}.time{font-weight:850;color:var(--blue);line-height:1.25}.timecard p{margin:0;color:var(--muted)}.timecard strong{color:var(--ink)}.optional{display:inline-block;margin-top:5px;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--green);font-weight:850}
+    .help-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.help{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:21px}.icon{width:44px;height:44px;border-radius:13px;background:#e8edff;color:var(--blue);display:grid;place-items:center;margin-bottom:15px}.help:nth-child(2) .icon{background:#fff0c5;color:#7e5900}.help:nth-child(3) .icon{background:#e2f2e8;color:var(--green)}.help h3{margin:0 0 6px;color:var(--navy);font-size:1.08rem}.help p{margin:0;color:var(--muted);font-size:.95rem}
+    .note{display:flex;gap:13px;align-items:flex-start;border-radius:18px;padding:20px;background:#e7eee8;color:#244d3f}.note p{margin:0}.note strong{display:block;color:#173e32;margin-bottom:2px}.signup{background:var(--navy);border-radius:28px;padding:clamp(23px,5vw,48px);color:white;margin:0 0 48px;position:relative;overflow:hidden}.signup:after{content:"";position:absolute;width:140px;height:140px;border-radius:24px;background:var(--blue);right:-65px;top:-72px;transform:rotate(24deg);opacity:.6}.signup .kicker{color:var(--yellow)}.signup h2{color:#fff}.signup .section-head>p:last-child{color:#dce3f8}.form{position:relative;z-index:1;max-width:740px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{display:grid;gap:7px}.field.full{grid-column:1/-1}.field label,.legend{font-weight:750;font-size:.91rem;color:#f4f6fc}.field input,.field select{width:100%;min-height:49px;border-radius:11px;border:1px solid #a9b6d3;background:#fff;color:#19243b;padding:10px 12px}.field input::placeholder{color:#68758e}.field input:focus,.field select:focus{outline:3px solid #91a5ff;outline-offset:2px}.hint{font-size:.8rem;color:#d4ddf4;margin:0}.time-fields{display:grid;grid-template-columns:1fr 1fr;gap:13px}.checkrow{display:flex;gap:11px;align-items:flex-start;background:rgba(255,255,255,.08);padding:14px;border-radius:12px}.checkrow input{width:21px;height:21px;accent-color:var(--yellow);flex:0 0 auto;margin:1px 0 0}.checkrow label{font-weight:700}.submitrow{display:flex;align-items:center;flex-wrap:wrap;gap:15px;margin-top:17px}.submit{cursor:pointer}.status{min-height:1.5em;margin:14px 0 0;color:#ffe38b;font-weight:700}.privacy{font-size:.78rem;color:#d1d9ec;margin:16px 0 0;max-width:680px}.email-note{font-size:.9rem;color:#dce3f8;margin:16px 0 0}.email-note a{color:#fff}.foot{padding:0 0 34px;color:var(--muted);font-size:.83rem;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot a{color:var(--navy)}.disclaimer{max-width:640px}
+    :focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+    @media(max-width:700px){.hero{grid-template-columns:1fr;min-height:0;padding:30px 24px 20px;border-radius:23px;gap:4px}.hero h1{font-size:clamp(2.5rem,12vw,4rem)}.art{min-height:190px}.orbit{width:165px;height:165px}.bot{width:100px;height:90px}.stats{margin:12px 0 46px;gap:8px}.stat{padding:13px 11px}.stat b{font-size:1.18rem}.stat span{font-size:.75rem}.schedule{grid-template-columns:1fr}.help-grid{grid-template-columns:1fr}.help{display:grid;grid-template-columns:44px 1fr;column-gap:13px;align-items:start;padding:16px}.help .icon{grid-row:span 2;margin:0}.help h3{align-self:end}.help p{grid-column:2}.timecard{grid-template-columns:94px 1fr;padding:15px}.topbar{padding:13px 0}.toplink{font-size:.82rem}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.signup{border-radius:22px}.submitrow{align-items:stretch}.submit{width:100%}.count{font-size:.88rem}}
+    @media(max-width:370px){.wrap{width:calc(100% - 22px)}.timecard{grid-template-columns:82px 1fr;gap:8px}.time{font-size:.9rem}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#signup">Skip to volunteer signup</a>
+  <header class="wrap topbar">
+    <a class="brand" href="/" aria-label="We Are RCAP home"><span class="mark" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none"><path d="M5 7h14v11H5zM9 4v3m6-3v3M8 11h.01M16 11h.01M9 15h6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span> WE ARE RCAP</a>
+    <a class="toplink" href="#schedule">See the day’s schedule ↓</a>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">Saturday, December 5 · Ron Clark Academy</p>
+        <h1 id="hero-title">Help make the day feel welcoming.</h1>
+        <p class="hero-copy">We’re looking for <strong>15 friendly volunteers</strong> for the RCA Robotics Competition. Help guests find their way, lend a hand at check-in, and make the building feel inviting.</p>
+        <div class="hero-actions"><a class="button" href="#signup">Sign up to help <span aria-hidden="true">→</span></a><span class="count">A little time makes a big difference.</span></div>
+      </div>
+      <div class="art" aria-hidden="true"><div class="orbit"><span class="dot"></span><span class="dot two"></span><div class="bot"><svg viewBox="0 0 72 72" fill="none"><path d="M36 9v9M31 9h10M17 27a8 8 0 0 1 8-8h22a8 8 0 0 1 8 8v24a8 8 0 0 1-8 8H25a8 8 0 0 1-8-8V27Z" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 35h.1M45 35h.1M29 46c2 2 4.3 3 7 3s5-1 7-3" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M10 34v10m52-10v10M28 63v4m16-4v4" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></div></div></div>
+    </section>
+    <div class="stats" aria-label="Event at a glance"><div class="stat"><b>15</b><span>volunteers wanted</span></div><div class="stat"><b>12 teams</b><span>expected to compete</span></div><div class="stat"><b>200–300</b><span>guests expected</span></div></div>
+    <section class="section" id="schedule" aria-labelledby="schedule-title">
+      <div class="section-head"><p class="kicker">Plan your time</p><h2 id="schedule-title">The day, at a glance</h2><p>Pick the portion of the day that works for you. We’ll coordinate coverage around everyone’s availability.</p></div>
+      <div class="schedule">
+        <article class="timecard"><div><span class="time">7:45 AM</span><br><span class="optional">Optional</span></div><p><strong>Early arrival</strong><br>For volunteers helping with check-in setup.</p></article>
+        <article class="timecard"><span class="time">8:00 AM</span><p><strong>Volunteer arrival</strong><br>Check in and get oriented.</p></article>
+        <article class="timecard"><span class="time">8:40–8:45 AM</span><p><strong>Opening ceremony</strong><br>Help guide attendees to the auditorium.</p></article>
+        <article class="timecard"><span class="time">Around noon</span><p><strong>Lunch break</strong><br>We’ll coordinate lunch based on the volunteer headcount.</p></article>
+        <article class="timecard"><span class="time">By 3:00 PM</span><p><strong>Event wraps up</strong><br>It may finish earlier, depending on the day.</p></article>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="help-title">
+      <div class="section-head"><p class="kicker">No special experience needed</p><h2 id="help-title">Just bring a helping hand.</h2><p>You do not need robotics or LEGO-building experience. The most helpful thing is being kind, attentive, and ready to point people in the right direction.</p></div>
+      <div class="help-grid">
+        <article class="help"><span class="icon" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none"><path d="M4 11a8 8 0 1 1 16 0v1a2 2 0 0 1-2 2h-1l-1 3h-3m-8-6v-1m14 1v-1M5 13H4a2 2 0 0 1 0-4h1m14 4h1a2 2 0 0 0 0-4h-1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Welcome visitors</h3><p>Offer a friendly hello and help guests feel at home.</p></article>
+        <article class="help"><span class="icon" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none"><path d="M8 5h8m-8 4h8m-8 4h5m-8 7V4a1 1 0 0 1 1-1h10l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 3v4h4" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><h3>Help with check-in</h3><p>Point teams and attendees to the right place as they arrive.</p></article>
+        <article class="help"><span class="icon" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none"><path d="M12 21s-8-4.4-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.6-8 11-8 11Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Be a friendly presence</h3><p>Stay visible around the venue so visitors know who they can ask.</p></article>
+      </div>
+      <div class="note" style="margin-top:15px"><span aria-hidden="true">✦</span><p><strong>Some periods may be quiet.</strong> That’s okay. A calm, welcoming presence helps the whole event run smoothly.</p></div>
+    </section>
+    <section class="signup" id="signup" aria-labelledby="signup-title">
+      <div class="section-head"><p class="kicker">Choose the time you can give</p><h2 id="signup-title">Sign up to help</h2><p>You’re welcome to help for part of the day—no need to commit to the full event. Share your available start and end times and we’ll plan around them.</p></div>
+      <form class="form" id="volunteer-form">
+        <div class="fields">
+          <div class="field"><label for="name">Name <span aria-hidden="true">*</span></label><input id="name" name="name" autocomplete="name" required placeholder="Your name"></div>
+          <div class="field"><label for="email">Email <span aria-hidden="true">*</span></label><input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>
+          <div class="field"><label for="phone">Phone <span class="hint">(optional)</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(555) 555-5555"></div>
+          <div class="field"><span class="legend">When can you help? <span aria-hidden="true">*</span></span><div class="time-fields"><div class="field"><label for="start">Start time</label><input id="start" name="available_start" type="time" min="07:45" max="15:00" step="900" required></div><div class="field"><label for="end">End time</label><input id="end" name="available_end" type="time" min="07:45" max="15:00" step="900" required></div></div><p class="hint">Choose any start and end time that works for you. Partial-day help is welcome.</p></div>
+          <div class="field full"><div class="checkrow"><input id="wherever" name="wherever_needed" type="checkbox" value="yes"><label for="wherever">I can help wherever needed.</label></div></div>
+        </div>
+        <div class="submitrow"><button class="button submit" type="submit">Send my signup <span aria-hidden="true">→</span></button></div>
+        <p class="status" id="form-status" role="status" aria-live="polite"></p>
+        <p class="privacy">Your name, contact information, and availability will be shared with the event organizer to coordinate volunteer coverage and estimate lunch. Please don’t submit information you don’t want shared for those purposes.</p>
+      </form>
+      <p class="email-note">Questions or need to change your availability? Contact <a id="organizer-link" href="mailto:hello@wearercap.org">hello@wearercap.org</a>. Organizer email and signup destination are configurable in this page’s script.</p>
+    </section>
+    <footer class="foot"><span class="disclaimer">A parent-led RCAP volunteer page. Ron Clark Academy is the event venue; this page is not an official school communication.</span><a href="/">Back to We Are RCAP</a></footer>
+  </main>
+  <script>
+    // Event signup configuration:
+    // 1) Set VOLUNTEER_FORM_ENDPOINT to a secure HTTPS endpoint that accepts JSON.
+    //    The endpoint should email/store signups and lunch headcount securely.
+    // 2) Set ORGANIZER_EMAIL to the event organizer's contact email.
+    // If no endpoint is configured, submission opens an email draft instead; nothing is stored by this page.
+    const VOLUNTEER_FORM_ENDPOINT = "";
+    const ORGANIZER_EMAIL = "hello@wearercap.org";
+    const organizerLink = document.getElementById("organizer-link");
+    organizerLink.href = "mailto:" + ORGANIZER_EMAIL;
+    organizerLink.textContent = ORGANIZER_EMAIL;
+    const form = document.getElementById("volunteer-form");
+    const status = document.getElementById("form-status");
+    const padTime = value => { const [h, m] = value.split(":").map(Number); const suffix = h >= 12 ? "PM" : "AM"; return (h % 12 || 12) + ":" + String(m).padStart(2, "0") + " " + suffix; };
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const start = data.get("available_start");
+      const end = data.get("available_end");
+      if (end <= start) {
+        status.textContent = "Please choose an end time later than your start time.";
+        document.getElementById("end").focus();
+        return;
+      }
+      const signup = {
+        name: data.get("name").trim(),
+        email: data.get("email").trim(),
+        phone: data.get("phone").trim(),
+        available_start: start,
+        available_end: end,
+        wherever_needed: data.get("wherever_needed") === "yes",
+        event: "RCA Robotics Competition",
+        event_date: "2026-12-05"
+      };
+      if (VOLUNTEER_FORM_ENDPOINT) {
+        try {
+          const response = await fetch(VOLUNTEER_FORM_ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(signup)
+          });
+          if (!response.ok) throw new Error("Signup could not be sent.");
+          status.textContent = "Thanks, " + signup.name + "! Your signup has been sent to the organizer.";
+          form.reset();
+        } catch {
+          status.textContent = "We couldn’t send that just now. Please try again or email " + ORGANIZER_EMAIL + ".";
+        }
+        return;
+      }
+      const subject = encodeURIComponent("Robotics Competition volunteer signup — " + signup.name);
+      const body = encodeURIComponent(
+        "Volunteer signup for the RCA Robotics Competition (December 5)\n\n" +
+        "Name: " + signup.name + "\nEmail: " + signup.email +
+        "\nPhone: " + (signup.phone || "Not provided") +
+        "\nAvailable: " + padTime(start) + "–" + padTime(end) +
+        "\nCan help wherever needed: " + (signup.wherever_needed ? "Yes" : "No") +
+        "\n\nPlease include me in volunteer and lunch planning."
+      );
+      status.textContent = "Your email app should open with the signup details. Tap Send in the email app to complete your signup; this page does not receive or store the form.";
+      window.location.href = "mailto:" + encodeURIComponent(ORGANIZER_EMAIL) + "?subject=" + subject + "&body=" + body;
+    });
+  </script>
+</body>
+</html>
