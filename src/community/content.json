@@ -335,7 +335,9 @@
         "end": "2026-12-05",
         "title": "RCA Robotics Competition",
         "detail": "",
-        "kind": "school"
+        "kind": "school",
+        "href": "/robotics-volunteers/",
+        "cta": "Volunteer"
       },
       {
         "start": "2026-12-10",
