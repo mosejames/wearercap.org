@@ -242,10 +242,10 @@ main{padding-top:18px}
 @media(max-width:420px){.rr-total-switch a{width:100%;box-sizing:border-box}}
 
 /* Final results, December 2026. Navy leads, gold accents, house colors stay in the bars. */
-.rf-hero h1{font-size:clamp(40px,6.4vw,72px)}
+.rf-hero h1{font-size:clamp(48px,8vw,88px)}
 .rf-podium{max-width:none;background:#1b2c56;color:#faf4ea;border-radius:18px;padding:30px;margin:24px 0}
 .rf-podium small{color:#f7a81c}.rf-podium h2{color:#faf4ea;margin:6px 0 20px}
-.rf-champs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.rf-champs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .rf-champs>div{background:#ffffff12;border:1px solid #ffffff26;border-radius:14px;padding:20px 22px}
 .rf-champs span{display:block;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#ffca45}
 .rf-champs strong{display:block;font-size:clamp(28px,4vw,40px);letter-spacing:-.03em;line-height:1.15;margin:8px 0 4px}
@@ -279,3 +279,8 @@ main{padding-top:18px}
 .rf-partners a{display:inline-block;background:#fffaf2;border:1px solid #e0c56e;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700;text-decoration:none;min-height:40px}
 .rf-earlier{margin:56px 0 4px;padding-top:28px;border-top:1px solid #d6cbb8}.rf-earlier-note{color:#5b534b;margin:0 0 8px}
 @media(max-width:700px){.rf-podium{padding:22px 20px;border-radius:14px}.rf-champs{grid-template-columns:1fr;gap:10px}.rf-champs>div{padding:16px 18px}.rf-split{grid-template-columns:1fr;gap:16px}.rf-split>.rr-card{padding:20px}.rf-bars li{grid-template-columns:124px minmax(30px,1fr) 62px;gap:8px}.rf-prizes{grid-template-columns:1fr}.rf-families li{font-size:17px}.rf-thanks{padding:22px 20px}}
+.rf-weekly{margin:40px 0 56px;border-top:1px solid #d6cbb8;padding-top:20px}
+.rf-weekly>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:14px 60px 14px 20px;position:relative;border:1px solid #d6cbb8;border-radius:12px;background:#fffaf2;font-size:17px;font-weight:700}
+.rf-weekly>summary::-webkit-details-marker{display:none}
+.rf-weekly>summary::after{top:50%;right:12px;transform:translateY(-50%)}
+.rf-weekly .rf-earlier-note{margin:16px 0 8px}
