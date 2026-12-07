@@ -284,3 +284,23 @@ main{padding-top:18px}
 .rf-weekly>summary::-webkit-details-marker{display:none}
 .rf-weekly>summary::after{top:50%;right:12px;transform:translateY(-50%)}
 .rf-weekly .rf-earlier-note{margin:16px 0 8px}
+/* Prize grid: short names, one flat icon each, winner at the bottom. */
+.rf-prizes{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.rf-prize{display:flex;flex-direction:column;justify-content:flex-start;gap:0;padding:18px 16px 14px;border-radius:14px;background:#fffaf2;border:1px solid #e3d9c8}
+.rf-icon{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#1b2c56;color:#f7a81c;margin-bottom:12px;flex:none}
+.rf-icon svg{width:24px;height:24px}
+.rf-prize h3{font-size:16px;line-height:1.25;margin:0 0 4px}
+.rf-prize .rf-sponsor{margin:0!important;font-size:12px!important;font-weight:400;color:#5b534b;line-height:1.4}
+.rf-prize .rf-sponsor a{text-decoration-thickness:1px}
+.rf-prize .rf-winner{margin-top:auto!important;padding-top:12px;border-top:1px solid #e3d9c8;display:block!important}
+.rf-prize .rf-winner strong{display:block;font-size:16px;margin-top:10px}
+.rf-prize .rf-winner span{display:block;font-size:12px;margin-top:2px}
+.rf-prize h3+.rf-winner,.rf-prize .rf-sponsor+.rf-winner{margin-top:auto!important}
+.rf-feature{grid-column:span 2;background:#1b2c56;border-color:#1b2c56;color:#faf4ea;padding:22px 20px 18px}
+.rf-feature .rf-icon{background:#f7a81c;color:#1b2c56;width:54px;height:54px}.rf-feature .rf-icon svg{width:28px;height:28px}
+.rf-feature h3{font-size:21px;color:#faf4ea}
+.rf-feature .rf-sponsor{color:#d9dfe9!important}.rf-feature .rf-sponsor a{color:#faf4ea}
+.rf-feature .rf-winner{border-top-color:#ffffff30}.rf-feature .rf-winner strong{color:#ffca45;font-size:19px}.rf-feature .rf-winner span{color:#d9dfe9}
+@media(max-width:900px){.rf-prizes{grid-template-columns:repeat(2,minmax(0,1fr))}.rf-feature{grid-column:span 1}}
+@media(max-width:700px){.rf-prizes{gap:10px}.rf-prize{padding:14px 12px 12px}.rf-icon{width:40px;height:40px;margin-bottom:10px}.rf-icon svg{width:21px;height:21px}.rf-prize h3{font-size:15px}.rf-feature h3{font-size:17px}.rf-feature .rf-icon{width:44px;height:44px}.rf-feature .rf-winner strong{font-size:16px}.rf-prize .rf-winner strong{font-size:15px}}
+.rf-prize h3{margin-bottom:12px}.rf-prize h3:has(+.rf-sponsor){margin-bottom:4px}.rf-prize .rf-sponsor{margin-bottom:12px!important}.rf-prize .rf-winner{padding-top:0}.rf-prize .rf-winner strong{margin-top:10px}
