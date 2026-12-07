@@ -189,7 +189,7 @@
     {
       "id": "raffle",
       "title": "Fall Raffle Results",
-      "detail": "Drawings, winners, and the latest results.",
+      "detail": "Final totals, top house and class, and all 20 winners.",
       "href": "/events/2026/fall-raffle/results/",
       "icon": "Ticket",
       "group": "updates",
@@ -767,11 +767,11 @@
       "start": "2026-12-04",
       "end": "2026-12-04",
       "title": "Live Fall Raffle drawing",
-      "detail": "First home basketball game vs. Chattahoochee Hills. Girls 5:30 PM, boys 6:45 PM. Drawing at halftime.",
+      "detail": "Winners drawn live before the first home basketball game.",
       "kind": "rcap",
       "priority": 10,
       "href": "/events/2026/fall-raffle/results/#drawing-update",
-      "cta": "Drawing details"
+      "cta": "See the winners"
     },
     {
       "start": "2027-01-25",
@@ -880,7 +880,7 @@
       "tone": "capsule",
       "kicker": "The RCAP Fall Raffle",
       "title": "Look what we built together.",
-      "body": "About $25,000 raised for the people who pour into our children. Revisit the weekly stars before the December 4 drawing.",
+      "body": "$25,007 raised for the people who pour into our children. See the top house, top class and all 20 winners.",
       "href": "/events/2026/fall-raffle/results/",
       "cta": "See the raffle results",
       "image": "/images/events/fall-raffle-results-og.png",
