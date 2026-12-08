@@ -2,8 +2,12 @@ import overallData from './raffle-results.json';
 import latestDrawing from './raffle-drawing.json';
 const editions = Object.values(import.meta.glob('./raffle-weeks/*.json', { eager: true, import: 'default' })).sort((a, b) => b.period.id.localeCompare(a.period.id));
 const params = new URLSearchParams(location.search);
-const overall = params.get('view') === 'overall';
-const requestedWeek = params.get('week');
+const page = document.body.dataset;
+const overall = page.view === 'overall' || params.get('view') === 'overall';
+const requestedWeek = page.week || params.get('week');
+const BASE = '/events/2026/fall-raffle/results/';
+const weekPath = id => `${BASE}week-${editions.length - editions.findIndex(item => item.period.id === id)}/`;
+const overallPath = `${BASE}overall/`;
 const edition = editions.find(item => item.period.id === requestedWeek) || editions[0];
 const data = overall ? overallData : edition.results;
 const archive = Boolean(requestedWeek) && !overall;
@@ -48,9 +52,9 @@ document.querySelectorAll('input[name="progress-view"]').forEach(input => input.
 const percent = Math.round(progressData.total / progressData.goal * 100);
 $('raised').textContent = money(progressData.total);
 $('raised-label').textContent = archive ? 'Raised this week' : 'Raised overall';
-$('raised-week-link').href = `?week=${edition.period.id}#raised-progress`;
+$('raised-week-link').href = `${weekPath(edition.period.id)}#raised-progress`;
 $('raised-week-link').textContent = `Raised this week · Week ${weekNumber}`;
-$('raised-overall-link').href = `?view=overall&week=${edition.period.id}#raised-progress`;
+$('raised-overall-link').href = `${overallPath}#raised-progress`;
 $(archive ? 'raised-week-link' : 'raised-overall-link').setAttribute('aria-current', 'page');
 $('percent').textContent = `${percent}%`;
 $('remaining').textContent = progressData.total < progressData.goal ? `${money(progressData.goal - progressData.total)} to go. Let’s keep moving together.` : 'Our goal is reached. Let’s keep the good going.';
@@ -107,10 +111,10 @@ $('edition-note').textContent = 'Each week brings a fresh top five. We celebrate
 $('edition-next').textContent = `Who will be our Week ${weekNumber + 1} raffle stars? Find out ${dateLabel(edition.period.nextPublication)}.`;
 if (requestedWeek && !editions.some(item => item.period.id === requestedWeek) && !overall) $('edition-note').textContent = 'That weekly update is not available yet. You’re viewing the latest published results.';
 const addLink = (target, text, href) => { const a = el('a', null, text); a.href = href; target.append(a); };
-if (overall || archive || edition !== editions[0]) addLink($('edition-links'), 'Back to the latest weekly results', '?');
+if (overall || archive || edition !== editions[0]) addLink($('edition-links'), 'Back to the latest weekly results', weekPath(editions[0].period.id));
 const older = editions[editions.indexOf(edition) + 1];
-if (!overall && older) addLink($('edition-links'), `View Week ${editions.length - editions.indexOf(older)} results · ${dateLabel(older.period.published)}`, `?week=${older.period.id}`);
-for (const item of editions) { const li = el('li'); addLink(li, periodLabel(item.period), `?week=${item.period.id}`); $('history').append(li); }
+if (!overall && older) addLink($('edition-links'), `View Week ${editions.length - editions.indexOf(older)} results · ${dateLabel(older.period.published)}`, weekPath(older.period.id));
+for (const item of editions) { const li = el('li'); addLink(li, periodLabel(item.period), weekPath(item.period.id)); $('history').append(li); }
 document.querySelector('#rr-top-title').textContent = overall ? 'Overall raffle stars' : `Week ${weekNumber} top five raffle stars`;
 if (overall) $('top-note').textContent = 'All paid tickets so far. Weekly recognition is based on each week separately.';
 renderProgress(data);
@@ -143,4 +147,7 @@ if (holdOverall) {
   $('top-note').textContent = 'We’ll celebrate the top fundraising families, house, and class on December 4.';
 }
 $('remaining').textContent = 'Ticket sales are closed. This is an earlier published fundraising snapshot.';
+$('weekly-tab').href = weekPath(editions[0].period.id);
+$('overall-tab').href = overallPath;
+document.querySelectorAll('.rr-history .rr-secondary a').forEach(a => { a.href = overallPath; });
 requestAnimationFrame(() => document.body.classList.add('rr-ready'));
