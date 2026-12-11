@@ -12,3 +12,12 @@
 .engine-comment-form summary svg{flex:none}
 .engine-comment-form label{display:grid;gap:5px;margin:8px 0 12px}
 .engine-comment-form :is(input,textarea){width:100%;min-width:0;box-sizing:border-box;font-size:16px}
+.engine-most-liked{margin:6px 0 22px}.engine-most-liked h3{margin:0 0 10px;font-size:20px}
+.engine-most-liked ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.engine-most-liked li{min-width:0}.engine-most-liked li.first{grid-column:span 2;grid-row:span 2}
+.engine-most-liked button{position:relative;display:block;width:100%;height:100%;aspect-ratio:1;padding:0;border:0;border-radius:10px;overflow:hidden;background:#1a2a56;cursor:pointer}
+.engine-most-liked li.first button{aspect-ratio:auto;min-height:100%}
+.engine-most-liked img{width:100%;height:100%;object-fit:cover;display:block}
+.engine-most-liked button:focus-visible{outline:3px solid #f0b323;outline-offset:2px}
+.engine-most-liked-count{position:absolute;left:6px;bottom:6px;background:#f0b323;color:#1a2a56;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:700;white-space:nowrap}
+.engine-most-liked li.first .engine-most-liked-count{left:10px;bottom:10px;font-size:14px;padding:5px 12px}

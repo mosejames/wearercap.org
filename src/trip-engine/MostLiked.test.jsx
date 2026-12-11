@@ -1,0 +1,13 @@
+import {act} from 'react';
+import {createRoot} from 'react-dom/client';
+import {afterEach,beforeEach,expect,it,vi} from 'vitest';
+vi.mock('./data.js',()=>({gallery:vi.fn()}));
+import MostLiked from './MostLiked.jsx';
+import {gallery} from './data.js';
+let host,root;
+const p=(id,likes)=>({id,likes,contributor:'Chaperone',thumb:`${id}.jpg`,web:`${id}-web.jpg`});
+beforeEach(()=>{globalThis.IS_REACT_ACT_ENVIRONMENT=true;host=document.createElement('div');document.body.append(host);root=createRoot(host);});
+afterEach(async()=>{await act(async()=>root.unmount());host.remove();vi.clearAllMocks();});
+it('shows the ranked photos with their counts and opens the chosen one',async()=>{gallery.mockResolvedValue({photos:[p('a',3),p('b',2),p('c',1)]});const onOpen=vi.fn();await act(async()=>root.render(<MostLiked slug="t" trip={{features:{}}} refreshKey="1" onOpen={onOpen}/>));expect(gallery).toHaveBeenCalledWith('t',{action:'top'});expect(host.textContent).toContain('Most liked');const items=host.querySelectorAll('li');expect(items).toHaveLength(3);expect(items[0].className).toBe('first');expect(items[0].querySelector('img').getAttribute('src')).toBe('a-web.jpg');expect(items[1].textContent).toContain('♥ 2');await act(async()=>items[1].querySelector('button').click());expect(onOpen).toHaveBeenCalledWith(expect.objectContaining({id:'b'}));});
+it('stays hidden until a photo has a reaction',async()=>{gallery.mockResolvedValue({photos:[p('a',0)]});await act(async()=>root.render(<MostLiked slug="t" trip={{features:{}}} onOpen={()=>{}}/>));expect(host.querySelector('section')).toBeNull();});
+it('stays hidden when the trip turns it off or the request fails',async()=>{await act(async()=>root.render(<MostLiked slug="t" trip={{features:{mostLiked:false}}} onOpen={()=>{}}/>));expect(gallery).not.toHaveBeenCalled();expect(host.querySelector('section')).toBeNull();gallery.mockRejectedValue(Error('down'));await act(async()=>root.render(<MostLiked slug="t" trip={{features:{}}} onOpen={()=>{}}/>));expect(host.querySelector('section')).toBeNull();});
