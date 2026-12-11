@@ -8,6 +8,8 @@ export default async function handler(req,res){
   let action=req.method==='GET'?q.action:(typeof req.body==='string'?JSON.parse(req.body):req.body)?.action;
   if(typeof action==='string'&&action.startsWith('export-')){const {exportHandler}=await import('./exports.js');return exportHandler(req,res);}
   if(req.method==='GET'){
+   // Most Liked: read-only and public like the album itself.
+   if(q.action==='top')return res.status(200).json(withUrls(await engineRpc('top',{slug:q.trip},req.headers?.authorization)));
    const result=await engineRpc('get',{slug:q.trip,album:q.album||null,id:q.photo||null,offset:Number(q.offset)||0},req.headers?.authorization);
    if(q.action==='download'){
     const photo=result.photos.find(p=>p.id===q.photo&&p.album===q.album&&p.tripId===result.trip.engineId);
