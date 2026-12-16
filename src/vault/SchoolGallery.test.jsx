@@ -97,7 +97,7 @@ it('refreshes incoming photos in date order but pauses during selection', async 
   } finally { await act(async () => root.unmount()); host.remove(); vi.useRealTimers(); }
 });
 
-it('keeps Christmas week in one gallery and filters by the Eastern capture or upload day', async () => {
+it('keeps Christmas week in one gallery and filters by the Eastern capture day, never upload day', async () => {
   globalThis.IS_REACT_ACT_ENVIRONMENT = true;
   const host = document.createElement('div');
   document.body.append(host);
@@ -108,7 +108,8 @@ it('keeps Christmas week in one gallery and filters by the Eastern capture or up
     ({ id, takenAt, createdAt, hidden, owner:id, uploaderName:id, thumbKey:'test.jpg', likes:0 });
   listPhotos.mockResolvedValueOnce([
     photo('Monday fixture','2026-12-15T01:20:00Z','2026-12-16T15:00:00Z'),
-    photo('Tuesday fixture',null,'2026-12-15T16:00:00Z'),
+    photo('Tuesday fixture','2026-12-15T16:00:00Z','2026-12-16T16:00:00Z'),
+    photo('Undated fixture',null,'2026-12-15T16:00:00Z'),
     photo('Wednesday fixture','2026-12-16','2026-12-16T19:00:00Z'),
     photo('Hidden fixture','2026-12-17T15:00:00Z',null,true),
     photo('Outside fixture','2026-12-13T15:00:00Z',null),
@@ -118,7 +119,7 @@ it('keeps Christmas week in one gallery and filters by the Eastern capture or up
   const tiles = () => [...host.querySelectorAll('.grid .tile')];
   try {
     await act(async () => root.render(<SchoolGallery events={[event]} today="2026-12-16" showToast={vi.fn()} />));
-    expect(tiles()).toHaveLength(4);
+    expect(tiles()).toHaveLength(5);
     for (const [day, classes] of [['Monday','2030 & 2031'],['Tuesday','2029'],['Wednesday','2028']]) {
       expect(tab(day).textContent).toContain(classes);
       await act(async () => tab(day).click());
@@ -131,7 +132,7 @@ it('keeps Christmas week in one gallery and filters by the Eastern capture or up
     expect(tiles()).toHaveLength(0);
     expect(host.textContent).toContain('No photos for this day yet.');
     await act(async () => tab('All days').click());
-    expect(tiles()).toHaveLength(4);
+    expect(tiles()).toHaveLength(5);
   } finally {
     await act(async () => root.unmount());
     host.remove();

@@ -1135,15 +1135,14 @@ const christmasDayFormat = new Intl.DateTimeFormat('en-CA', {
   timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit',
 });
 function christmasMediaDay(photo) {
-  for (const value of [photo.takenAt, photo.createdAt]) {
-    if (!value) continue;
-    if (/^\d{4}-\d{2}-\d{2}$/.test(value)) return value;
-    const date = new Date(value);
-    if (!Number.isFinite(date.getTime())) continue;
-    const parts = Object.fromEntries(christmasDayFormat.formatToParts(date).map(({ type, value }) => [type, value]));
-    return `${parts.year}-${parts.month}-${parts.day}`;
-  }
-  return '';
+  // A later upload should never decide which event day is shown.
+  const value = photo.takenAt;
+  if (!value) return '';
+  if (/^\d{4}-\d{2}-\d{2}$/.test(value)) return value;
+  const date = new Date(value);
+  if (!Number.isFinite(date.getTime())) return '';
+  const parts = Object.fromEntries(christmasDayFormat.formatToParts(date).map(({ type, value }) => [type, value]));
+  return `${parts.year}-${parts.month}-${parts.day}`;
 }
 
 function EventPage({ event, events, homeMode = false, canMove, owner, profile, admin, pass, onAdd, onNeedName, onInvite, refreshEvents, initialPhotoId, today, showToast }) {
@@ -1313,7 +1312,9 @@ function EventPage({ event, events, homeMode = false, canMove, owner, profile, a
               <option value="new">Recently uploaded</option>
               <option value="loved">Most liked</option>
             </select></label>
-            <p>Across everyone's uploads. If the original date is unavailable, the saved file or upload date is used.</p>
+            <p>{christmasWeek
+              ? 'Day tabs use the saved photo or video date, never the upload date. Items without a saved date stay in All days.'
+              : "Across everyone's uploads. If the original date is unavailable, the saved file or upload date is used."}</p>
           </div>
           {companion && !simpleGallery && <p className="ev-blurb"><a href={`#/e/${companion.slug}`}>{event.slug === pair.main ? 'Looking for your booth photos?' : 'See the rest of the night and add your own photos:'} {companion.title} →</a></p>}
           <div className="gallery-actions">
