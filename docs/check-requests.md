@@ -264,3 +264,36 @@ migration before publishing the client. Tests: `src/check-requests/attempts.test
 and `scripts/test-check-request-attempts.mjs`. The latter uses local PGlite with
 a deliberate transaction-failure fixture; it does not replace hosted
 PostgreSQL/PostgREST or full finance-schema integration verification.
+
+## Sign-in emails added by the manager (December 2026)
+
+Board access follows the verified cellphone on a person's auth user. A sign-in
+email is a second way in to that same user: the role still resolves from the
+cellphone, so no `cr_staff` email row is added and no second account is made.
+An email row in `cr_staff` is a different thing. It grants a role to a separate
+email-only account, which is how the original setup accounts work.
+
+**Settings > Sign-in emails** is shown to the manager only. It lists each
+cellphone entry with its email state and adds an email to an account that has
+none. The `check-request-accounts` edge function does the work with the service
+role and checks the caller's role itself. It refuses when the person has never
+signed in by cellphone, already has an email, or the address belongs to another
+account. Accounts are never merged.
+
+The address is attached unverified. It becomes verified the first time its
+owner completes an emailed code. The owner is texted when it is added, and the
+change is written to `cr_account_changes`, which no browser role can read.
+
+An address can be held by an unused sign-up: unverified, never signed in, no
+cellphone, no other login, and no rows anywhere that point at it. Only then is
+removal offered, as a separate confirmed step, checked again on the server and
+logged before the delete.
+
+Whoever receives mail at the added address can sign in as that person. This
+tool is manager-only for that reason. Confirm the address with the person first.
+
+Migration `20261216033000_check_request_account_emails.sql`; database test
+`supabase/tests/check_request_account_emails.sql`. The function accepts calls
+only from the production origins, so it cannot be exercised from a preview
+deployment. The unverified-until-first-code path has not yet been exercised
+against a real account.

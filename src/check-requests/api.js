@@ -202,3 +202,28 @@ export async function receiptPreviewUrls(paths) {
     data.filter((d) => d.signedUrl).map((d) => [d.path, d.signedUrl]),
   );
 }
+// Manager-only account tools. The server decides who may use them.
+async function accountTool(body) {
+  const { data, error } = await supabase.functions.invoke(
+    "check-request-accounts",
+    { body },
+  );
+  if (!error) return data;
+  let detail = null;
+  try {
+    detail = await error.context.json();
+  } catch {
+    // The function did not answer with JSON; fall through to a plain message.
+  }
+  const failure = new Error(
+    detail?.error || "That did not go through. Nothing was changed.",
+  );
+  failure.holder = detail?.holder || null;
+  throw failure;
+}
+export const loadAccountEmails = async () =>
+  (await accountTool({ action: "list" })).accounts;
+export const addAccountEmail = (contact, email) =>
+  accountTool({ action: "add_email", contact, email });
+export const removeUnusedAccount = (email) =>
+  accountTool({ action: "remove_unused", email });

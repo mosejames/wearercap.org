@@ -19,6 +19,7 @@ import {
   Printer,
 } from "lucide-react";
 import { DEFAULT_PAYMENT_COMMITTEES, mergePaymentCommittees } from "./committees.js";
+import AccountEmails from "./AccountEmails.jsx";
 import {
   STATUS,
   dollars,
@@ -2677,6 +2678,12 @@ export function App() {
               <details className="request-help">
                 <summary>Board access</summary>
                 <Staff staff={staff} onRefresh={refresh} onError={setError} />
+              </details>
+            )}
+            {role === "manager" && (
+              <details className="request-help">
+                <summary>Sign-in emails</summary>
+                <AccountEmails onError={setError} />
               </details>
             )}
           </section>
