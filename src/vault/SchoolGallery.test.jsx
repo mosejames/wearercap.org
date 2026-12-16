@@ -96,3 +96,44 @@ it('refreshes incoming photos in date order but pauses during selection', async 
     expect(listPhotos.mock.calls.length).toBe(calls);
   } finally { await act(async () => root.unmount()); host.remove(); vi.useRealTimers(); }
 });
+
+it('keeps Christmas week in one gallery and filters by the Eastern capture or upload day', async () => {
+  globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+  const host = document.createElement('div');
+  document.body.append(host);
+  const root = createRoot(host);
+  const event = { id:'week', slug:'four-days-of-christmas-2026-day-1', title:'Four Days of Christmas',
+    startsOn:'2026-12-14', endsOn:'2026-12-17', kind:'school', open:true };
+  const photo = (id, takenAt, createdAt, hidden = false) =>
+    ({ id, takenAt, createdAt, hidden, owner:id, uploaderName:id, thumbKey:'test.jpg', likes:0 });
+  listPhotos.mockResolvedValueOnce([
+    photo('Monday fixture','2026-12-15T01:20:00Z','2026-12-16T15:00:00Z'),
+    photo('Tuesday fixture',null,'2026-12-15T16:00:00Z'),
+    photo('Wednesday fixture','2026-12-16','2026-12-16T19:00:00Z'),
+    photo('Hidden fixture','2026-12-17T15:00:00Z',null,true),
+    photo('Outside fixture','2026-12-13T15:00:00Z',null),
+  ]);
+  const tab = label => [...host.querySelectorAll('[aria-label="Four Days of Christmas"] button')]
+    .find(button => button.textContent.startsWith(label));
+  const tiles = () => [...host.querySelectorAll('.grid .tile')];
+  try {
+    await act(async () => root.render(<SchoolGallery events={[event]} today="2026-12-16" showToast={vi.fn()} />));
+    expect(tiles()).toHaveLength(4);
+    for (const [day, classes] of [['Monday','2030 & 2031'],['Tuesday','2029'],['Wednesday','2028']]) {
+      expect(tab(day).textContent).toContain(classes);
+      await act(async () => tab(day).click());
+      expect(tab(day).getAttribute('aria-pressed')).toBe('true');
+      expect(tiles()).toHaveLength(1);
+      expect(tiles()[0].getAttribute('aria-label')).toContain(day + ' fixture');
+    }
+    expect(tab('Thursday').textContent).toContain('2027');
+    await act(async () => tab('Thursday').click());
+    expect(tiles()).toHaveLength(0);
+    expect(host.textContent).toContain('No photos for this day yet.');
+    await act(async () => tab('All days').click());
+    expect(tiles()).toHaveLength(4);
+  } finally {
+    await act(async () => root.unmount());
+    host.remove();
+  }
+});

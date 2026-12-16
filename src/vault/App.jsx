@@ -1123,6 +1123,29 @@ export function BulkDeleteSheet({ ids, pass, onRemoved, onClose }) {
 
 /* --------------------------------------------------------------- event */
 
+// Keep the already-shared album and exact-photo links; these are views of that album.
+const CHRISTMAS_WEEK_SLUG = 'four-days-of-christmas-2026-day-1';
+const CHRISTMAS_WEEK_DAYS = [
+  ['2026-12-14', 'Monday', 'Classes of 2030 & 2031'],
+  ['2026-12-15', 'Tuesday', 'Class of 2029'],
+  ['2026-12-16', 'Wednesday', 'Class of 2028'],
+  ['2026-12-17', 'Thursday', 'Class of 2027'],
+];
+const christmasDayFormat = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit',
+});
+function christmasMediaDay(photo) {
+  for (const value of [photo.takenAt, photo.createdAt]) {
+    if (!value) continue;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(value)) return value;
+    const date = new Date(value);
+    if (!Number.isFinite(date.getTime())) continue;
+    const parts = Object.fromEntries(christmasDayFormat.formatToParts(date).map(({ type, value }) => [type, value]));
+    return `${parts.year}-${parts.month}-${parts.day}`;
+  }
+  return '';
+}
+
 function EventPage({ event, events, homeMode = false, canMove, owner, profile, admin, pass, onAdd, onNeedName, onInvite, refreshEvents, initialPhotoId, today, showToast }) {
   useDocTitle(event?.title);
   // Drop anywhere on the page and the sheet opens already holding the files.
@@ -1131,6 +1154,8 @@ function EventPage({ event, events, homeMode = false, canMove, owner, profile, a
   const [liked, setLiked] = useState(new Set());
   const [counts, setCounts] = useState(new Map());
   const [sort, setSort] = useState('time');
+  const christmasWeek = IS_SCHOOL && event?.slug === CHRISTMAS_WEEK_SLUG;
+  const [galleryDay, setGalleryDay] = useState('all');
   const [open, setOpen] = useState(null);
   const [shareLinkOpen, setShareLinkOpen] = useState(false);
   const [leaderboard, setLeaderboard] = useState(false);
@@ -1203,7 +1228,19 @@ function EventPage({ event, events, homeMode = false, canMove, owner, profile, a
     return () => { cancelled = true; clearInterval(timer); };
   }, [event, open, selecting, moving, deleting]);
 
-  const sorted = useMemo(() => sortGallery(photos || [], sort), [photos, sort]);
+  const albumSorted = useMemo(() => sortGallery(photos || [], sort), [photos, sort]);
+  const dateIndex = useMemo(() => {
+    const byDay = new Map(), countsByDay = new Map();
+    if (christmasWeek) for (const photo of albumSorted) {
+      const day = christmasMediaDay(photo);
+      byDay.set(photo.id, day);
+      if (!photo.hidden) countsByDay.set(day, (countsByDay.get(day) || 0) + 1);
+    }
+    return { byDay, countsByDay };
+  }, [albumSorted, christmasWeek]);
+  const sorted = useMemo(() => christmasWeek && galleryDay !== 'all'
+    ? albumSorted.filter(photo => dateIndex.byDay.get(photo.id) === galleryDay)
+    : albumSorted, [albumSorted, christmasWeek, galleryDay, dateIndex]);
 
   // Deep link straight to a photo, once per link.
   const linked = useRef(null);
@@ -1211,7 +1248,8 @@ function EventPage({ event, events, homeMode = false, canMove, owner, profile, a
     if (!initialPhotoId || !photos || linked.current === initialPhotoId) return;
     const i = sorted.findIndex((p) => p.id === initialPhotoId);
     if (i >= 0) { linked.current = initialPhotoId; setOpen(i); }
-  }, [initialPhotoId, photos, sorted]);
+    else if (galleryDay !== 'all' && albumSorted.some(p => p.id === initialPhotoId)) setGalleryDay('all');
+  }, [initialPhotoId, photos, sorted, galleryDay, albumSorted]);
 
   const setIndex = (i) => { setOpen(i); window.history.replaceState(null, '', `#/e/${event.slug}/p/${sorted[i].id}`); };
   const close = () => { setOpen(null); window.history.replaceState(null, '', homeMode ? '#/' : `#/e/${event.slug}`); };
@@ -1232,6 +1270,7 @@ function EventPage({ event, events, homeMode = false, canMove, owner, profile, a
   const status = eventStatus(event, today);
   const kind = KINDS[event.kind] || KINDS.school;
   const visible = sorted.filter((p) => !p.hidden);
+  const albumVisible = sorted === albumSorted ? visible : albumSorted.filter((p) => !p.hidden);
 
   return (
     <div className={`event${simpleGallery?' simple-gallery':''}`}>
@@ -1255,6 +1294,18 @@ function EventPage({ event, events, homeMode = false, canMove, owner, profile, a
             <a href={`#/e/${pair.booth}`} aria-current={event.slug===pair.booth?'page':undefined}><ImagePlus size={20} aria-hidden="true"/><span>Photo booth<small>Poses, smiles &amp; costumes</small></span></a>
           </nav>}
           {simpleGallery && <a className="trunk-survey-link" href="/feedback/trunk-or-treat-2026"><MessageSquare size={18} aria-hidden="true"/>How was Trunk or Treat? Take the quick survey →</a>}
+          {christmasWeek && <div style={{ marginBlock: '1rem' }}>
+            <span className="eyebrow">Browse by day</span>
+            <div className="sort" style={{ flexWrap: 'wrap', borderRadius: 16 }} role="group" aria-label="Four Days of Christmas">
+              <button className={galleryDay === 'all' ? 'on' : ''} aria-pressed={galleryDay === 'all'} onClick={() => { setSelected(new Set()); setGalleryDay('all'); }}>All days{photos && ` · ${albumVisible.length}`}</button>
+              {CHRISTMAS_WEEK_DAYS.map(([date, day, classes]) => (
+                <button key={date} className={galleryDay === date ? 'on' : ''} aria-pressed={galleryDay === date}
+                  onClick={() => { setSelected(new Set()); setGalleryDay(date); }}>
+                  <strong>{day}</strong> · {classes}{photos && ` · ${dateIndex.countsByDay.get(date) || 0}`}
+                </button>
+              ))}
+            </div>
+          </div>}
           <div className="gallery-order">
             <label>Arrange by <select aria-label="Arrange photos by" value={sort} onChange={e => setSort(e.target.value)}>
               <option value="time">Date taken: oldest first</option>
@@ -1310,7 +1361,7 @@ function EventPage({ event, events, homeMode = false, canMove, owner, profile, a
           <button className={leaderTab === 'people' ? 'on' : ''} aria-pressed={leaderTab === 'people'} onClick={() => setLeaderTab('people')}>Contributors</button>
           <button className={leaderTab === 'photos' ? 'on' : ''} aria-pressed={leaderTab === 'photos'} onClick={() => setLeaderTab('photos')}>Most liked</button>
         </div>
-        {leaderTab === 'houses' ? <HouseBoard eventId={event.id} version={visible.length} title="House uploads" /> : leaderTab === 'people' ? <ContributorBoard eventId={event.id} version={visible.length} owner={owner} /> : <PhotoGrid photos={[...visible].filter(p => p.likes > 0).sort((a,b) => b.likes - a.likes)} rank likedSet={liked} emptyText="No likes yet. Heart a photo to start." onOpen={i => { const ranked = [...visible].filter(p => p.likes > 0).sort((a,b) => b.likes - a.likes); setLeaderboard(false); setIndex(sorted.findIndex(p => p.id === ranked[i].id)); }} />}
+        {leaderTab === 'houses' ? <HouseBoard eventId={event.id} version={albumVisible.length} title="House uploads" /> : leaderTab === 'people' ? <ContributorBoard eventId={event.id} version={albumVisible.length} owner={owner} /> : <PhotoGrid photos={[...albumVisible].filter(p => p.likes > 0).sort((a,b) => b.likes - a.likes)} rank likedSet={liked} emptyText="No likes yet. Heart a photo to start." onOpen={i => { const ranked = [...albumVisible].filter(p => p.likes > 0).sort((a,b) => b.likes - a.likes); const index = albumSorted.findIndex(p => p.id === ranked[i].id); if (index < 0) return; setLeaderboard(false); setGalleryDay('all'); setOpen(index); window.history.replaceState(null, '', `#/e/${event.slug}/p/${albumSorted[index].id}`); }} />}
       </Sheet>}
       <div className="shell">
         {selecting&&<div className="move-toolbar"><b>{selected.size} selected</b><button className="link" onClick={()=>setSelected(new Set(visible.slice(0,500).map(p=>p.id)))}>Select all (up to 500)</button><button className="btn small primary" disabled={!selected.size} onClick={()=>{setMoving([...selected]);setTarget('');setMoveError('');}}>Move selected</button>{(admin || (selected.size > 0 && [...selected].every(id => ownsUpload(photos.find(p => p.id === id)?.owner)))) && <button className="btn small danger" disabled={!selected.size} onClick={() => setDeleting([...selected])}>Delete selected</button>}</div>}
@@ -1322,7 +1373,7 @@ function EventPage({ event, events, homeMode = false, canMove, owner, profile, a
             onAddPhotos={IS_SCHOOL && !simpleGallery && showUploadPrompts && !selecting && acceptsUploads(event, today) ? () => onAdd(event) : undefined}
             contributorCount={new Set(visible.map((p) => p.owner)).size}
             uploadPrompts={uploadPromptsFor(galleryVoice)}
-            emptyText={status === 'upcoming' ? `Photos open ${fmtDate(event.startsOn)}.` : IS_SCHOOL ? 'Your photos belong here. Add the first ones.' : 'No photos yet. Somebody has to be first.'}
+            emptyText={christmasWeek && galleryDay !== 'all' ? 'No photos for this day yet.' : status === 'upcoming' ? `Photos open ${fmtDate(event.startsOn)}.` : IS_SCHOOL ? 'Your photos belong here. Add the first ones.' : 'No photos yet. Somebody has to be first.'}
           />
         )}
       </div>
