@@ -278,7 +278,7 @@ const cheerAssets = SITE + '/newsletter-assets/chicken-and-cheer';
 const cheerSurround = '#111111';
 const cheerPlaylistLabel = 'Play the Chicken & Cheer: Four Days of Christmas playlist on Spotify';
 const priorCheerPlaylistLabel = 'Play the Four Days of Christmas playlist on Spotify';
-const cheerGoalUrl = 'https://www.goalscholarship.org/for_donors/';
+const cheerGoalUrl = 'https://wearercap.org/ga-goal';
 const cheerGoalText = 'And remember, if you haven’t signed up for Georgia GOAL, learn more and apply by December 30, 2026, to support financial aid at RCA through a Georgia income tax credit.';
 const cheerGoalMarkup = `<p style="margin:0 0 22px;padding:14px 16px;border:2px dotted #6b6b6b;border-radius:8px;font-size:14px;line-height:1.55;color:#111111;">And remember, if you haven’t signed up for Georgia GOAL, <a href="${cheerGoalUrl}" style="color:#111111;text-decoration:underline;font-weight:700;">learn more and apply</a> by <strong>December 30, 2026</strong>, to support financial aid at RCA through a Georgia income tax credit.</p>`;
 const cheerPalette = { [C.navy]: '#000000', [C.paper]: '#ffffff', [C.mist]: '#e5e5e5', [C.sand]: '#ffffff', [C.gold]: '#000000', [C.soft]: '#333333', [C.line]: '#dddddd' };

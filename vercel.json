@@ -1,6 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
+    {"source":"/ga-goal","destination":"/gago/index.html"},
+    {"source":"/ga-goal/","destination":"/gago/index.html"},
     {"source":"/gago","destination":"/gago/index.html"},
     {"source":"/gago/","destination":"/gago/index.html"},
     {"source":"/veterans-day","destination":"/veterans-day/index.html"},
