@@ -38,6 +38,7 @@ export default defineConfig({
         terms: resolve(__dirname, "terms/index.html"),
         rcapapp: resolve(__dirname, "app/index.html"),
         georgiagoal: resolve(__dirname, "georgia-goal/index.html"),
+        gago: resolve(__dirname, "gago/index.html"),
         littleboo: resolve(__dirname, "little-boo/index.html"),
         littlebooreveal: resolve(__dirname, "little-boo/reveal/index.html"),
         tripstudio: resolve(__dirname, "trip-studio/index.html"),
