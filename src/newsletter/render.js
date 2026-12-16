@@ -275,6 +275,7 @@ function issueShownInBuilder() {
 }
 const isChickenAndCheer = (id) => (id ?? issueShownInBuilder()) === CHICKEN_AND_CHEER_ISSUE_ID;
 const cheerAssets = SITE + '/newsletter-assets/chicken-and-cheer';
+const cheerSurround = '#111111';
 const cheerPalette = { [C.navy]: '#000000', [C.paper]: '#ffffff', [C.mist]: '#e5e5e5', [C.sand]: '#ffffff', [C.gold]: '#000000', [C.soft]: '#333333', [C.line]: '#dddddd' };
 const cheerStyles = (html) => html.replace(/ style="[^"]*"/g, attribute => attribute.replace(/#[0-9a-f]{6}\b/gi, hex => cheerPalette[hex.toLowerCase()] || hex));
 
@@ -284,8 +285,8 @@ export function renderEmail(c = {}, { webUrl = '', mark = false, analytics = fal
   const view = safeUrl(webUrl) ? `<p style="margin:14px 0 0;font-size:10px;letter-spacing:2px;"><a href="${esc(safeUrl(webUrl))}" style="color:${C.mist};text-decoration:underline;">VIEW ON THE WEB</a></p>` : '';
   const masthead = `<tr><td style="padding:30px 26px;background:${C.navy};"><a href="${SITE}" style="text-decoration:none;"><img src="${cheer ? cheerAssets + '/masthead.png' : SITE + '/images/we-are-rcap-logo.png'}" alt="We Are RCAP" width="160" style="display:block;width:160px;max-width:100%;height:auto;border:0;margin:0 0 20px;"></a>`
     + (c.dateline ? `<p style="margin:8px 0 0;color:${C.mist};font-size:10px;letter-spacing:2px;">${esc(c.dateline)}</p>` : '') + view + '</td></tr>';
-  const hero = cheer ? image({url: cheerAssets + '/header.gif', alt: 'Animated Chicken & Cheer mixtape artwork'}, '', true) : '';
-  const opener = kicker(c.kicker) + hero + h1(c.headline)
+  const hero = cheer ? row('#000000', '0', image({url: cheerAssets + '/header.gif', alt: 'Animated Chicken & Cheer mixtape artwork'})) : '';
+  const opener = (cheer ? '' : kicker(c.kicker)) + h1(c.headline)
     + (c.greeting ? `<p style="margin:0 0 10px;font-size:16px;line-height:1.65;color:${C.body};">${esc(c.greeting)}</p>` : '')
     + paragraphs(c.body).replaceAll('margin:0 0 16px;', 'margin:0 0 10px;') + button(c.button);
   const blocks = (c.blocks || []).map((b, index) => tagRow((RENDER[b.type] || storyBlock)(b, { leading: index === 0 }), `block:${b.id}`, mark)).join('');
@@ -295,14 +296,16 @@ export function renderEmail(c = {}, { webUrl = '', mark = false, analytics = fal
     + `<a href="${SITE}" style="display:block;margin:28px 0 0;"><img src="${cheer ? cheerAssets + '/footer.png' : SITE + '/newsletter-assets/rcap-footer.png'}" alt="RCAP. Ron Clark Academy Parents" width="180" style="display:block;width:180px;max-width:100%;height:auto;border:0;"></a>`
     + `<p style="margin:22px 0 0;font-size:12px;color:${C.soft};">Built by parents, for our community.<br><a href="${SITE}" style="${linkStyle}">wearercap.org</a></p></td></tr>`;
   const email = pre + `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%;max-width:640px;margin:0 auto;border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;color:${C.navy};background:${C.paper};">`
-    + tagRow(masthead, 'sending', mark) + tagRow(row(C.paper, '22px 26px 0', opener.trim() ? opener : ''), 'opening', mark) + blocks + tagRow(closing, 'closing', mark) + '</table>';
-  const issueEmail = cheer ? cheerStyles(email) : email;
+    + tagRow(masthead, 'sending', mark) + hero + tagRow(row(C.paper, '22px 26px 0', opener.trim() ? opener : ''), 'opening', mark) + blocks + tagRow(closing, 'closing', mark) + '</table>';
+  const issueEmail = cheer
+    ? `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" bgcolor="${cheerSurround}" style="width:100%;background:${cheerSurround};border-collapse:collapse;"><tr><td align="center">${cheerStyles(email)}</td></tr></table>`
+    : email;
   return analytics && !mark ? campaignLinks(issueEmail, webUrl.split('/').filter(Boolean).at(-1)||'current', trackingLinks) : issueEmail;
 }
 
 export function renderDocument(c, opts = {}) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(c.subject || 'RCAP newsletter')}</title><style>@media (max-width:620px){.nb-missed{display:block!important;width:100%!important;min-width:0!important;max-width:100%!important}}</style></head>`
-    + `<body style="margin:0;padding:24px 0;background:${isChickenAndCheer(opts.issueId) ? '#ffffff' : '#dce0e7'};">${renderEmail(c, opts)}</body></html>`;
+    + `<body style="margin:0;padding:24px 0;background:${isChickenAndCheer(opts.issueId) ? cheerSurround : '#dce0e7'};">${renderEmail(c, opts)}</body></html>`;
 }
 
 export function plainText(c = {}) {

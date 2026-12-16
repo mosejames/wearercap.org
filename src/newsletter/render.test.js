@@ -124,11 +124,14 @@ it('renders a native navy invitation with readable copy and working actions', ()
 
 describe('Chicken & Cheer one-issue styling', () => {
   const issueId = '264ee33d-9e31-47e4-9b80-bb16b4148a15';
-  const content = { subject: 'Day 3', headline: 'Chicken & Cheer', body: 'Visit [the vault](https://wearercap.org/rcap-capsule/).', blocks: [] };
+  const content = { subject: 'Day 3', kicker: 'DAY 3', headline: 'Chicken & Cheer', body: 'Visit [the vault](https://wearercap.org/rcap-capsule/).', blocks: [] };
   it('keeps the same editable opening and puts the GIF directly above the heading', () => {
     const result = renderDocument(content, { issueId, mark: true });
     expect(result).toContain('data-nb="opening"');
-    expect(result).toMatch(/header\.gif[^<]+><h1/);
+    expect(result).toMatch(/padding:0;background:#000000;"><img[^>]+header\.gif[^>]+width="640"/);
+    expect(result.indexOf('header.gif')).toBeLessThan(result.indexOf('<h1'));
+    expect(result).not.toContain('>DAY 3<');
+    expect(result).toContain('background:#111111');
     expect(result).toContain('/chicken-and-cheer/masthead.png');
     expect(result).toContain('/chicken-and-cheer/footer.png');
     expect(result).toContain('background:#000000');
@@ -141,6 +144,7 @@ describe('Chicken & Cheer one-issue styling', () => {
     const defaultResult = renderDocument(content);
     expect(renderDocument(content, { issueId: 'another-issue' })).toBe(defaultResult);
     expect(defaultResult).toContain('#1a2a56');
+    expect(defaultResult).toContain('>DAY 3<');
     expect(defaultResult).toContain('#faf4ea');
     expect(defaultResult).not.toContain('/chicken-and-cheer/');
   });
