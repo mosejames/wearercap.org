@@ -161,3 +161,14 @@ it('adds linked photo and CD artwork only to the Chicken & Cheer issue', () => {
   expect(result).toContain('Play on Spotify</a>');
   expect(renderEmail({ body })).not.toMatch(/photo-badge|playlist-mixtape/);
 });
+
+it('puts the dated GOAL reminder in a dotted box after the signature only in Chicken & Cheer', () => {
+  const c = {signer: 'Class of 2028 Parents', role: 'We Are RCAP'};
+  const output = renderEmail(c, {issueId:'264ee33d-9e31-47e4-9b80-bb16b4148a15'});
+  expect(output).toContain('border:2px dotted');
+  expect(output).toContain('<strong>December 30, 2026</strong>');
+  expect(output).toContain('href="https://www.goalscholarship.org/for_donors/"');
+  expect(output.indexOf('Class of 2028 Parents')).toBeLessThan(output.indexOf('And remember'));
+  expect(output.indexOf('And remember')).toBeLessThan(output.indexOf('/footer.png'));
+  expect(renderEmail(c, {issueId:'other'})).not.toContain('Georgia GOAL');
+});

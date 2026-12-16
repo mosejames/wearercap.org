@@ -276,6 +276,9 @@ function issueShownInBuilder() {
 const isChickenAndCheer = (id) => (id ?? issueShownInBuilder()) === CHICKEN_AND_CHEER_ISSUE_ID;
 const cheerAssets = SITE + '/newsletter-assets/chicken-and-cheer';
 const cheerSurround = '#111111';
+const cheerGoalUrl = 'https://www.goalscholarship.org/for_donors/';
+const cheerGoalText = 'And remember, if you haven’t signed up for Georgia GOAL, learn more and apply by December 30, 2026, to support financial aid at RCA through a Georgia income tax credit.';
+const cheerGoalMarkup = `<p style="margin:0 0 22px;padding:14px 16px;border:2px dotted #6b6b6b;border-radius:8px;font-size:14px;line-height:1.55;color:#111111;">And remember, if you haven’t signed up for Georgia GOAL, <a href="${cheerGoalUrl}" style="color:#111111;text-decoration:underline;font-weight:700;">learn more and apply</a> by <strong>December 30, 2026</strong>, to support financial aid at RCA through a Georgia income tax credit.</p>`;
 const cheerPalette = { [C.navy]: '#000000', [C.paper]: '#ffffff', [C.mist]: '#e5e5e5', [C.sand]: '#ffffff', [C.gold]: '#000000', [C.soft]: '#333333', [C.line]: '#dddddd' };
 const cheerStyles = (html) => html.replace(/ style="[^"]*"/g, attribute => attribute.replace(/#[0-9a-f]{6}\b/gi, hex => cheerPalette[hex.toLowerCase()] || hex));
 
@@ -312,6 +315,7 @@ export function renderEmail(c = {}, { webUrl = '', mark = false, analytics = fal
   const closing = `<tr><td style="padding:30px 26px;background:${C.paper};">`
     + (c.signoff ? `<p style="margin:0 0 16px;font-size:16px;line-height:1.65;color:${C.body};">${esc(c.signoff)}</p>` : '')
     + (c.signer ? `<p style="margin:0 0 20px;font-size:17px;font-weight:800;color:${C.navy};">${esc(c.signer)}${c.role ? `<br><span style="font-size:12px;font-weight:400;">${esc(c.role)}</span>` : ''}</p>` : '')
+    + (cheer ? cheerGoalMarkup : '')
     + `<a href="${SITE}" style="display:block;margin:28px 0 0;"><img src="${cheer ? cheerAssets + '/footer.png' : SITE + '/newsletter-assets/rcap-footer.png'}" alt="RCAP. Ron Clark Academy Parents" width="180" style="display:block;width:180px;max-width:100%;height:auto;border:0;"></a>`
     + `<p style="margin:22px 0 0;font-size:12px;color:${C.soft};">Built by parents, for our community.<br><a href="${SITE}" style="${linkStyle}">wearercap.org</a></p></td></tr>`;
   const email = pre + `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%;max-width:640px;margin:0 auto;border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;color:${C.navy};background:${C.paper};">`
@@ -344,7 +348,9 @@ export function plainText(c = {}) {
       if (b.link?.label && safeUrl(b.link.url)) out.push(`${b.link.label}: ${safeUrl(b.link.url)}`);
     }
   }
-  out.push([c.signoff, c.signer, c.role].filter(Boolean).join('\n'), 'wearercap.org');
+  out.push([c.signoff, c.signer, c.role].filter(Boolean).join('\n'));
+  if (isChickenAndCheer()) out.push(cheerGoalText + ' ' + cheerGoalUrl);
+  out.push('wearercap.org');
   return out.filter((s) => String(s || '').trim()).join('\n\n');
 }
 
