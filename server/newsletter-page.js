@@ -7,7 +7,7 @@ import {signedNewsletterLinks} from './newsletter-links.js';
 //
 // Reached through api/link.js (vercel.json rewrites). Drafts never appear:
 // rcap_newsletter_archive only returns published rows.
-import { renderEmail, esc, safeUrl, longDate, SITE } from '../src/newsletter/render.js';
+import { renderEmail, esc, safeUrl, longDate, SITE, CHICKEN_AND_CHEER_ISSUE_ID } from '../src/newsletter/render.js';
 
 const OG = `${SITE}/newsletter-og.png`;
 const SLUG = /^[a-z0-9][a-z0-9-]{1,70}$/;
@@ -139,12 +139,13 @@ export default async function newsletterPage(req, res) {
     return res.status(404).send(shell({ title: 'Issue not found | RCAP', desc: 'This newsletter is not available.', canonical: `${SITE}/newsletter`, image: OG, imageAlt: 'The RCAP Newsletter', robots: 'noindex', body: '<main class="nl-list"><div class="nl-empty">This issue is not available. <a href="/newsletter">See every issue</a>.</div></main>' }));
   }
   const c = issue.content || {};
+  const styleId = issue.slug === 'december-16-chicken-and-cheer' && issue.issue_date === '2026-12-16' && c.subject === 'Day 3: Chicken & Cheer' ? CHICKEN_AND_CHEER_ISSUE_ID : '';
   const img = shareImage(c);
   const title = strip(c.subject || c.headline || issue.title) || 'RCAP newsletter';
   const desc = strip(c.preheader || c.body).slice(0, 180) || 'A note from your RCAP family.';
   return res.status(200).send(shell({
     title, desc, canonical: `${SITE}/newsletter/${issue.slug}`, video: shareVideo(c),
     image: img?.url || OG, imageAlt: img?.alt || 'The RCAP Newsletter', imageWidth: img?.width, imageHeight: img?.height, imageType: img?.type,
-    body: `<div class="nl-bar"><a href="/">wearercap.org</a><a href="/newsletter">All issues</a></div><main class="nl-issue">${renderEmail(c,{analytics:true,trackingLinks:signedNewsletterLinks(c,issue.slug),webUrl:`${SITE}/newsletter/${issue.slug}`})}</main>`,
+    body: `<div class="nl-bar"><a href="/">wearercap.org</a><a href="/newsletter">All issues</a></div><main class="nl-issue">${renderEmail(c,{issueId:styleId,analytics:true,trackingLinks:signedNewsletterLinks(c,issue.slug),webUrl:`${SITE}/newsletter/${issue.slug}`})}</main>`,
   }));
 }

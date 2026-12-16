@@ -121,3 +121,27 @@ it('renders a native navy invitation with readable copy and working actions', ()
  expect(html).toContain('<strong>RCAP family</strong>');
  expect(html).not.toContain('rcap-nov16-meeting-og.png');
 });
+
+describe('Chicken & Cheer one-issue styling', () => {
+  const issueId = '264ee33d-9e31-47e4-9b80-bb16b4148a15';
+  const content = { subject: 'Day 3', headline: 'Chicken & Cheer', body: 'Visit [the vault](https://wearercap.org/rcap-capsule/).', blocks: [] };
+  it('keeps the same editable opening and puts the GIF directly above the heading', () => {
+    const result = renderDocument(content, { issueId, mark: true });
+    expect(result).toContain('data-nb="opening"');
+    expect(result).toMatch(/header\.gif[^<]+><h1/);
+    expect(result).toContain('/chicken-and-cheer/masthead.png');
+    expect(result).toContain('/chicken-and-cheer/footer.png');
+    expect(result).toContain('background:#000000');
+    expect(result).toContain('background:#ffffff');
+    expect(result).not.toMatch(/#1a2a56|#faf4ea/);
+    expect(result).toContain('href="https://wearercap.org/rcap-capsule/"');
+    expect(renderEmail(content, { issueId })).toContain('header.gif');
+  });
+  it('does not apply even to an identical copy in another issue', () => {
+    const defaultResult = renderDocument(content);
+    expect(renderDocument(content, { issueId: 'another-issue' })).toBe(defaultResult);
+    expect(defaultResult).toContain('#1a2a56');
+    expect(defaultResult).toContain('#faf4ea');
+    expect(defaultResult).not.toContain('/chicken-and-cheer/');
+  });
+});
