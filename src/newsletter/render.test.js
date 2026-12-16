@@ -125,11 +125,11 @@ it('renders a native navy invitation with readable copy and working actions', ()
 describe('Chicken & Cheer one-issue styling', () => {
   const issueId = '264ee33d-9e31-47e4-9b80-bb16b4148a15';
   const content = { subject: 'Day 3', kicker: 'DAY 3', headline: 'Chicken & Cheer', body: 'Visit [the vault](https://wearercap.org/rcap-capsule/).', blocks: [] };
-  it('keeps the same editable opening and puts the GIF directly above the heading', () => {
+  it('keeps the editable opening and lets the full-bleed GIF carry the title', () => {
     const result = renderDocument(content, { issueId, mark: true });
     expect(result).toContain('data-nb="opening"');
     expect(result).toMatch(/padding:0;background:#000000;"><img[^>]+header\.gif[^>]+width="640"/);
-    expect(result.indexOf('header.gif')).toBeLessThan(result.indexOf('<h1'));
+    expect(result).not.toContain('<h1');
     expect(result).not.toContain('>DAY 3<');
     expect(result).toContain('background:#111111');
     expect(result).toContain('/chicken-and-cheer/masthead.png');
@@ -158,7 +158,9 @@ it('adds linked photo and CD artwork only to the Chicken & Cheer issue', () => {
   const result = renderEmail({ body }, { issueId: '264ee33d-9e31-47e4-9b80-bb16b4148a15' });
   expect(result).toMatch(/href="https:\/\/wearercap\.org\/rcap-capsule[^>]+><img[^>]+photo-badge\.png/);
   expect(result).toMatch(/href="https:\/\/open\.spotify\.com\/playlist[^>]+><img[^>]+playlist-mixtape\.jpg/);
-  expect(result).toContain('Play on Spotify</a>');
+  expect(result).toContain('Play on Spotify</span></a>');
+  expect(result).toContain('spotify-mark.png');
+  expect(result).toContain('font-size:17px;line-height:1.35');
   expect(renderEmail({ body })).not.toMatch(/photo-badge|playlist-mixtape/);
 });
 
@@ -171,4 +173,12 @@ it('puts the dated GOAL reminder in a dotted box after the signature only in Chi
   expect(output.indexOf('Class of 2028 Parents')).toBeLessThan(output.indexOf('And remember'));
   expect(output.indexOf('And remember')).toBeLessThan(output.indexOf('/footer.png'));
   expect(renderEmail(c, {issueId:'other'})).not.toContain('Georgia GOAL');
+});
+
+
+it('uses the approved Spotify link wording in the Chicken & Cheer issue', () => {
+  const body = '[Play the Four Days of Christmas playlist on Spotify](https://open.spotify.com/playlist/0OYoiykdaKXvbsZ9PcU5CO).';
+  const output = renderEmail({body}, {issueId:'264ee33d-9e31-47e4-9b80-bb16b4148a15'});
+  expect(output).toContain('Play the Chicken &amp; Cheer: Four Days of Christmas playlist on Spotify');
+  expect(renderEmail({body}, {issueId:'other'})).toContain('Play the Four Days of Christmas playlist on Spotify');
 });

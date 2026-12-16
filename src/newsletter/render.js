@@ -276,6 +276,8 @@ function issueShownInBuilder() {
 const isChickenAndCheer = (id) => (id ?? issueShownInBuilder()) === CHICKEN_AND_CHEER_ISSUE_ID;
 const cheerAssets = SITE + '/newsletter-assets/chicken-and-cheer';
 const cheerSurround = '#111111';
+const cheerPlaylistLabel = 'Play the Chicken & Cheer: Four Days of Christmas playlist on Spotify';
+const priorCheerPlaylistLabel = 'Play the Four Days of Christmas playlist on Spotify';
 const cheerGoalUrl = 'https://www.goalscholarship.org/for_donors/';
 const cheerGoalText = 'And remember, if you haven’t signed up for Georgia GOAL, learn more and apply by December 30, 2026, to support financial aid at RCA through a Georgia income tax credit.';
 const cheerGoalMarkup = `<p style="margin:0 0 22px;padding:14px 16px;border:2px dotted #6b6b6b;border-radius:8px;font-size:14px;line-height:1.55;color:#111111;">And remember, if you haven’t signed up for Georgia GOAL, <a href="${cheerGoalUrl}" style="color:#111111;text-decoration:underline;font-weight:700;">learn more and apply</a> by <strong>December 30, 2026</strong>, to support financial aid at RCA through a Georgia income tax credit.</p>`;
@@ -291,10 +293,11 @@ function cheerLetterArt(letter) {
   };
   return letter.replace(/<a href="([^"]+)"[^>]*>(.*?)<\/a>(\.?)/g, (original, href, label, punctuation) => {
     if (targets[href] === 'photo') {
-      return `<a href="${href}" style="display:inline-block;vertical-align:middle;white-space:nowrap;font-weight:700;color:#111111;text-decoration:underline;"><img src="${cheerAssets}/photo-badge.png" alt="" width="28" height="28" style="width:28px;height:28px;vertical-align:middle;border:0;margin-right:8px;">${label}</a>${punctuation}`;
+      return `<a href="${href}" style="display:inline-block;vertical-align:middle;background:#111111;border-radius:10px;padding:9px 13px;margin:0 3px 7px 0;font-size:17px;line-height:1.35;font-weight:800;color:#ffffff;text-decoration:none;"><img src="${cheerAssets}/photo-badge.png" alt="" width="36" height="36" style="width:36px;height:36px;vertical-align:middle;border:0;margin-right:9px;">${label}</a>${punctuation}`;
     }
     if (targets[href] === 'playlist') {
-      return `<a href="${href}" style="display:block;width:100%;max-width:330px;margin:10px 0 18px;color:#111111;font-weight:700;text-decoration:underline;"><img src="${cheerAssets}/playlist-mixtape.jpg" alt="" width="330" style="display:block;width:100%;max-width:330px;height:auto;border:0;border-radius:6px;margin-bottom:7px;">${label}</a>`;
+      const playLabel = label === priorCheerPlaylistLabel ? esc(cheerPlaylistLabel) : label;
+      return `<a href="${href}" style="display:block;width:100%;max-width:330px;margin:10px 0 18px;color:#ffffff;font-weight:800;text-decoration:none;background:#111111;border-radius:8px;overflow:hidden;"><img src="${cheerAssets}/playlist-mixtape.jpg" alt="" width="330" style="display:block;width:100%;max-width:330px;height:auto;border:0;"><span style="display:block;background:#111111;border-top:2px solid #1ed760;padding:12px 14px;color:#ffffff;font-size:15px;line-height:1.45;"><img src="${cheerAssets}/spotify-mark.png" alt="" width="26" height="26" style="width:26px;height:26px;vertical-align:middle;margin-right:8px;border:0;">${playLabel}</span></a>`;
     }
     return original;
   });
@@ -308,7 +311,7 @@ export function renderEmail(c = {}, { webUrl = '', mark = false, analytics = fal
     + (c.dateline ? `<p style="margin:8px 0 0;color:${C.mist};font-size:10px;letter-spacing:2px;">${esc(c.dateline)}</p>` : '') + view + '</td></tr>';
   const hero = cheer ? row('#000000', '0', image({url: cheerAssets + '/header.gif', alt: 'Animated Chicken & Cheer mixtape artwork'})) : '';
   const letter = paragraphs(c.body).replaceAll('margin:0 0 16px;', 'margin:0 0 10px;');
-  const opener = (cheer ? '' : kicker(c.kicker)) + h1(c.headline)
+  const opener = (cheer ? '' : kicker(c.kicker) + h1(c.headline))
     + (c.greeting ? `<p style="margin:0 0 10px;font-size:16px;line-height:1.65;color:${C.body};">${esc(c.greeting)}</p>` : '')
     + (cheer ? cheerLetterArt(letter) : letter) + button(c.button);
   const blocks = (c.blocks || []).map((b, index) => tagRow((RENDER[b.type] || storyBlock)(b, { leading: index === 0 }), `block:${b.id}`, mark)).join('');
@@ -349,7 +352,10 @@ export function plainText(c = {}) {
     }
   }
   out.push([c.signoff, c.signer, c.role].filter(Boolean).join('\n'));
-  if (isChickenAndCheer()) out.push(cheerGoalText + ' ' + cheerGoalUrl);
+  if (isChickenAndCheer()) {
+    out[4] = out[4]?.replace(priorCheerPlaylistLabel, cheerPlaylistLabel);
+    out.push(cheerGoalText + ' ' + cheerGoalUrl);
+  }
   out.push('wearercap.org');
   return out.filter((s) => String(s || '').trim()).join('\n\n');
 }
