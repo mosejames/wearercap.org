@@ -149,3 +149,15 @@ describe('Chicken & Cheer one-issue styling', () => {
     expect(defaultResult).not.toContain('/chicken-and-cheer/');
   });
 });
+
+
+it('adds linked photo and CD artwork only to the Chicken & Cheer issue', () => {
+  const vault = 'https://wearercap.org/rcap-capsule/e/four-days-of-christmas-2026-day-1';
+  const spotify = 'https://open.spotify.com/playlist/0OYoiykdaKXvbsZ9PcU5CO';
+  const body = `[Watch today's photos come in](${vault}) and see the whole week. Want to listen along? [Play on Spotify](${spotify}).`;
+  const result = renderEmail({ body }, { issueId: '264ee33d-9e31-47e4-9b80-bb16b4148a15' });
+  expect(result).toMatch(/href="https:\/\/wearercap\.org\/rcap-capsule[^>]+><img[^>]+photo-badge\.png/);
+  expect(result).toMatch(/href="https:\/\/open\.spotify\.com\/playlist[^>]+><img[^>]+playlist-mixtape\.jpg/);
+  expect(result).toContain('Play on Spotify</a>');
+  expect(renderEmail({ body })).not.toMatch(/photo-badge|playlist-mixtape/);
+});

@@ -279,6 +279,24 @@ const cheerSurround = '#111111';
 const cheerPalette = { [C.navy]: '#000000', [C.paper]: '#ffffff', [C.mist]: '#e5e5e5', [C.sand]: '#ffffff', [C.gold]: '#000000', [C.soft]: '#333333', [C.line]: '#dddddd' };
 const cheerStyles = (html) => html.replace(/ style="[^"]*"/g, attribute => attribute.replace(/#[0-9a-f]{6}\b/gi, hex => cheerPalette[hex.toLowerCase()] || hex));
 
+// Keep the labels and destinations editable. Decorate only the intended
+// links in this issue's letter; the send copy still works with images off.
+function cheerLetterArt(letter) {
+  const targets = {
+    'https://wearercap.org/rcap-capsule/e/four-days-of-christmas-2026-day-1': 'photo',
+    'https://open.spotify.com/playlist/0OYoiykdaKXvbsZ9PcU5CO': 'playlist',
+  };
+  return letter.replace(/<a href="([^"]+)"[^>]*>(.*?)<\/a>(\.?)/g, (original, href, label, punctuation) => {
+    if (targets[href] === 'photo') {
+      return `<a href="${href}" style="display:inline-block;vertical-align:middle;white-space:nowrap;font-weight:700;color:#111111;text-decoration:underline;"><img src="${cheerAssets}/photo-badge.png" alt="" width="28" height="28" style="width:28px;height:28px;vertical-align:middle;border:0;margin-right:8px;">${label}</a>${punctuation}`;
+    }
+    if (targets[href] === 'playlist') {
+      return `<a href="${href}" style="display:block;width:100%;max-width:330px;margin:10px 0 18px;color:#111111;font-weight:700;text-decoration:underline;"><img src="${cheerAssets}/playlist-mixtape.jpg" alt="" width="330" style="display:block;width:100%;max-width:330px;height:auto;border:0;border-radius:6px;margin-bottom:7px;">${label}</a>`;
+    }
+    return original;
+  });
+}
+
 export function renderEmail(c = {}, { webUrl = '', mark = false, analytics = false, trackingLinks = {}, issueId } = {}) {
   const cheer = isChickenAndCheer(issueId);
   const pre = c.preheader ? `<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;">${esc(c.preheader)}</div>` : '';
@@ -286,9 +304,10 @@ export function renderEmail(c = {}, { webUrl = '', mark = false, analytics = fal
   const masthead = `<tr><td style="padding:30px 26px;background:${C.navy};"><a href="${SITE}" style="text-decoration:none;"><img src="${cheer ? cheerAssets + '/masthead.png' : SITE + '/images/we-are-rcap-logo.png'}" alt="We Are RCAP" width="160" style="display:block;width:160px;max-width:100%;height:auto;border:0;margin:0 0 20px;"></a>`
     + (c.dateline ? `<p style="margin:8px 0 0;color:${C.mist};font-size:10px;letter-spacing:2px;">${esc(c.dateline)}</p>` : '') + view + '</td></tr>';
   const hero = cheer ? row('#000000', '0', image({url: cheerAssets + '/header.gif', alt: 'Animated Chicken & Cheer mixtape artwork'})) : '';
+  const letter = paragraphs(c.body).replaceAll('margin:0 0 16px;', 'margin:0 0 10px;');
   const opener = (cheer ? '' : kicker(c.kicker)) + h1(c.headline)
     + (c.greeting ? `<p style="margin:0 0 10px;font-size:16px;line-height:1.65;color:${C.body};">${esc(c.greeting)}</p>` : '')
-    + paragraphs(c.body).replaceAll('margin:0 0 16px;', 'margin:0 0 10px;') + button(c.button);
+    + (cheer ? cheerLetterArt(letter) : letter) + button(c.button);
   const blocks = (c.blocks || []).map((b, index) => tagRow((RENDER[b.type] || storyBlock)(b, { leading: index === 0 }), `block:${b.id}`, mark)).join('');
   const closing = `<tr><td style="padding:30px 26px;background:${C.paper};">`
     + (c.signoff ? `<p style="margin:0 0 16px;font-size:16px;line-height:1.65;color:${C.body};">${esc(c.signoff)}</p>` : '')
