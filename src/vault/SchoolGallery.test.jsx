@@ -118,7 +118,21 @@ it('keeps Christmas week in one gallery and filters by the Eastern capture day, 
     .find(button => button.textContent.startsWith(label));
   const tiles = () => [...host.querySelectorAll('.grid .tile')];
   try {
-    await act(async () => root.render(<SchoolGallery events={[event]} today="2026-12-16" showToast={vi.fn()} />));
+    await act(async () => root.render(<SchoolGallery events={[event]} today="2026-12-16" initialGalleryDay="2026-12-16" showToast={vi.fn()} />));
+    expect(tab('Wednesday').getAttribute('aria-pressed')).toBe('true');
+    expect(tiles()).toHaveLength(1);
+    expect(tiles()[0].getAttribute('aria-label')).toContain('Wednesday fixture');
+    const originalClipboard = Object.getOwnPropertyDescriptor(navigator, 'clipboard');
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'clipboard', { configurable:true, value:{ writeText } });
+    try {
+      await act(async () => [...host.querySelectorAll('button')].find(b => b.textContent.includes('Copy Wednesday link')).click());
+      expect(writeText).toHaveBeenCalledWith(expect.stringMatching(/\/e\/four-days-of-christmas-2026-day-1\?day=wednesday$/));
+    } finally {
+      if (originalClipboard) Object.defineProperty(navigator, 'clipboard', originalClipboard);
+      else delete navigator.clipboard;
+    }
+    await act(async () => tab('All days').click());
     expect(tiles()).toHaveLength(5);
     for (const [day, classes] of [['Monday','2030 & 2031'],['Tuesday','2029'],['Wednesday','2028']]) {
       expect(tab(day).textContent).toContain(classes);

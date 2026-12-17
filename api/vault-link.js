@@ -1,3 +1,4 @@
+import { CHRISTMAS_WEEK_SLUG, CHRISTMAS_WEEK_DAYS, christmasDayForLink, christmasDayQuery } from '../src/vault/christmas-days.js';
 import { raffleShareHandler } from '../server/raffle-share.js';
 import { describePrivateShare, sharePreviewCopy } from '../src/vault/sharePreview.js';
 // ---------------------------------------------------------------------------
@@ -143,9 +144,22 @@ export default async function handler(req, res) {
   const photoId = String(req.query?.photo || '').trim();
   const photo = ev && photoId ? await describePhoto(photoId, ev.id, V.house) : null;
 
+  const day = !photoId && V.house === 'rcap' && ev?.slug === CHRISTMAS_WEEK_SLUG
+    ? christmasDayForLink(req.query?.day) : undefined;
+  const dayQuery = christmasDayQuery(day?.[0]);
+
   // Unknown slug still resolves to the vault rather than a dead end.
-  const dest = ev ? `${BASE}#/e/${encodeURIComponent(ev.slug)}${photo ? `/p/${photo.id}` : ''}` : BASE;
-  const canonical = ev ? `${BASE}e/${encodeURIComponent(ev.slug)}${photo ? `/p/${photo.id}` : ''}` : BASE;
+  const dest = ev ? `${BASE}#/e/${encodeURIComponent(ev.slug)}${photo ? `/p/${photo.id}` : ''}${dayQuery}` : BASE;
+  const canonical = ev ? `${BASE}e/${encodeURIComponent(ev.slug)}${photo ? `/p/${photo.id}` : ''}${dayQuery}` : BASE;
+  // A fragment is visible only to the visitor's browser. Query links also let
+  // messaging apps see the day when they request the share card.
+  const acceptsDayFragment = !photoId && !day && V.house === 'rcap' && ev?.slug === CHRISTMAS_WEEK_SLUG;
+  const redirect = acceptsDayFragment
+    ? `const dest = ${JSON.stringify(dest)};
+       const days = ${JSON.stringify(CHRISTMAS_WEEK_DAYS.map(([, name]) => name.toLowerCase()))};
+       const day = window.location.hash.slice(1).toLowerCase();
+       window.location.replace(days.includes(day) ? dest + '?day=' + day : dest);`
+    : `window.location.replace(${JSON.stringify(dest)});`;
 
   let title = V.name;
   let og = V.name;
@@ -167,6 +181,12 @@ export default async function handler(req, res) {
     ].filter(Boolean).join(' ');
 
     const imageParams = new URLSearchParams({ title: ev.title, date, v: '6' });
+    if (day) {
+      og = `${ev.title}: ${day[1]}`;
+      title = `${og} · ${V.name}`;
+      desc = `See ${day[1]}'s photos from Four Days of Christmas in the RCAP Capsule.`;
+      imageParams.set('title', og);
+    }
     if (V.house !== 'amistad') imageParams.set('vault', V.house);
     if (!ev.open) imageParams.set('closed', '1');
     img = `${SITE}/api/vault-og?${imageParams}`;
@@ -217,8 +237,9 @@ export default async function handler(req, res) {
     <meta name="twitter:description" content="${esc(desc)}" />
     <meta name="twitter:image" content="${esc(img)}" />
 
-    <meta http-equiv="refresh" content="0; url=${esc(dest)}" />
-    <script>window.location.replace(${JSON.stringify(dest)});</script>
+    ${acceptsDayFragment ? `<noscript><meta http-equiv="refresh" content="0; url=${esc(dest)}" /></noscript>`
+      : `<meta http-equiv="refresh" content="0; url=${esc(dest)}" />`}
+    <script>${redirect}</script>
     <style>
       body{margin:0;display:grid;place-items:center;min-height:100vh;background:${V.theme};
         color:#fff;font:600 16px/1.5 system-ui,sans-serif;text-align:center;padding:24px}

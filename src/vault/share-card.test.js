@@ -1,4 +1,5 @@
 // @vitest-environment node
+import { runInNewContext } from 'node:vm';
 import { afterEach, expect, it, vi } from 'vitest';
 import imageHandler from '../../api/vault-og.js';
 
@@ -109,4 +110,35 @@ it('shares the exact animated web rendition with its actual type and dimensions'
   expect(res.body).toContain('property="og:image:width" content="2400"');
   expect(res.body).toContain('name="twitter:card" content="summary_large_image"');
   expect(res.headers['Cache-Control']).toBe('no-store');
+});
+
+it.each([
+  ['Wednesday', 'wednesday', 'Wednesday'],
+  ['thursday', 'thursday', 'Thursday'],
+  ['wrong-day', '', ''],
+  ['', '', ''],
+])('shares the existing Christmas album with an optional %s day view', async (value, key, label) => {
+  vi.stubEnv('VITE_SUPABASE_URL', 'https://example.supabase.co');
+  vi.stubEnv('VITE_SUPABASE_ANON_KEY', 'test');
+  const slug = 'four-days-of-christmas-2026-day-1';
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValueOnce({ ok: true, json: async () => [{
+    ...event, slug, title: 'Four Days of Christmas', starts_on: '2026-12-14', ends_on: '2026-12-17',
+  }] }));
+  const { default: handler } = await import('../../api/vault-link.js');
+  const res = response();
+  await handler({ query: { slug, vault:'rcap', day:value } }, res);
+  const query = key ? `?day=${key}` : '';
+  const script = res.body.match(/<script>([\s\S]*?)<\/script>/)[1];
+  const replace = vi.fn();
+  runInNewContext(script, { window: { location: { hash:'', replace } } });
+  expect(replace).toHaveBeenLastCalledWith(`https://wearercap.org/rcap-capsule/#/e/${slug}${query}`);
+  if (!key) {
+    runInNewContext(script, { window: { location: { hash:'#Wednesday', replace } } });
+    expect(replace).toHaveBeenLastCalledWith(`https://wearercap.org/rcap-capsule/#/e/${slug}?day=wednesday`);
+    runInNewContext(script, { window: { location: { hash:'#unknown', replace } } });
+    expect(replace).toHaveBeenLastCalledWith(`https://wearercap.org/rcap-capsule/#/e/${slug}`);
+  }
+  expect(res.body).toContain(`property="og:url" content="https://wearercap.org/rcap-capsule/e/${slug}${query}"`);
+  if (label) expect(res.body).toContain(`property="og:title" content="Four Days of Christmas: ${label}"`);
+  expect(fetch).toHaveBeenCalledTimes(1);
 });

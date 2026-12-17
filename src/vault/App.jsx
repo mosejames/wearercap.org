@@ -3,6 +3,7 @@ import { withUploadPermission } from '../shared/uploadPermission.js';
 import { CapsuleShareAdmin } from './CapsuleShareAdmin.jsx';
 import Brand from '../components/Brand.jsx';
 import { sortGallery } from './gallerySort.js';
+import { CHRISTMAS_WEEK_SLUG, CHRISTMAS_WEEK_DAYS, christmasDayForLink, christmasDayQuery } from './christmas-days.js';
 import { Fragment, lazy, Suspense, createContext, useContext, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
   HOUSE, YEAR, SITE, ASK, KINDS, promosFor, galleryCardIdsFor, GALLERY_CARD_OPTIONS, UPLOAD_PROMPT_CARD_ID,
@@ -59,7 +60,11 @@ function parseRoute(hash) {
   const raw = (hash || '').replace(/^#\/?/, '');
   const [path, query = ''] = raw.split('?');
   const parts = path.split('/').filter(Boolean);
-  if (parts[0] === 'e' && parts[1]) return { name: 'event', slug: parts[1], photoId: parts[2] === 'p' ? parts[3] : null };
+  if (parts[0] === 'e' && parts[1]) return {
+    name: 'event', slug: parts[1], photoId: parts[2] === 'p' ? parts[3] : null,
+    galleryDay: parts[1] === CHRISTMAS_WEEK_SLUG
+      ? christmasDayForLink(new URLSearchParams(query).get('day'))?.[0] : undefined,
+  };
   if (parts[0] === 'activity' && parts[1]) return { name: 'activity', category: parts[1] };
   if (parts[0] === 'community') return { name: 'community', eventId: parts[1] || '' };
   if (parts[0] === 'person' && parts[1]) return { name: 'person', owner: parts[1] };
@@ -1123,14 +1128,6 @@ export function BulkDeleteSheet({ ids, pass, onRemoved, onClose }) {
 
 /* --------------------------------------------------------------- event */
 
-// Keep the already-shared album and exact-photo links; these are views of that album.
-const CHRISTMAS_WEEK_SLUG = 'four-days-of-christmas-2026-day-1';
-const CHRISTMAS_WEEK_DAYS = [
-  ['2026-12-14', 'Monday', 'Classes of 2030 & 2031'],
-  ['2026-12-15', 'Tuesday', 'Class of 2029'],
-  ['2026-12-16', 'Wednesday', 'Class of 2028'],
-  ['2026-12-17', 'Thursday', 'Class of 2027'],
-];
 const christmasDayFormat = new Intl.DateTimeFormat('en-CA', {
   timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit',
 });
@@ -1145,7 +1142,7 @@ function christmasMediaDay(photo) {
   return `${parts.year}-${parts.month}-${parts.day}`;
 }
 
-function EventPage({ event, events, homeMode = false, canMove, owner, profile, admin, pass, onAdd, onNeedName, onInvite, refreshEvents, initialPhotoId, today, showToast }) {
+function EventPage({ event, events, homeMode = false, canMove, owner, profile, admin, pass, onAdd, onNeedName, onInvite, refreshEvents, initialPhotoId, initialGalleryDay = 'all', today, showToast }) {
   useDocTitle(event?.title);
   // Drop anywhere on the page and the sheet opens already holding the files.
   const dropOver = useWindowDropTarget((list) => { if (list.length) onAdd(event, list); }, acceptsUploads(event, todayISO()));
@@ -1154,7 +1151,7 @@ function EventPage({ event, events, homeMode = false, canMove, owner, profile, a
   const [counts, setCounts] = useState(new Map());
   const [sort, setSort] = useState('time');
   const christmasWeek = IS_SCHOOL && event?.slug === CHRISTMAS_WEEK_SLUG;
-  const [galleryDay, setGalleryDay] = useState('all');
+  const [galleryDay, setGalleryDay] = useState(initialGalleryDay);
   const [open, setOpen] = useState(null);
   const [shareLinkOpen, setShareLinkOpen] = useState(false);
   const [leaderboard, setLeaderboard] = useState(false);
@@ -1244,14 +1241,31 @@ function EventPage({ event, events, homeMode = false, canMove, owner, profile, a
   // Deep link straight to a photo, once per link.
   const linked = useRef(null);
   useEffect(() => {
+    if (!christmasWeek) return;
+    setGalleryDay(initialGalleryDay);
+    setSelected(new Set());
+    if (!initialPhotoId) { linked.current = null; setOpen(null); }
+  }, [christmasWeek, initialGalleryDay, initialPhotoId]);
+  useEffect(() => {
     if (!initialPhotoId || !photos || linked.current === initialPhotoId) return;
     const i = sorted.findIndex((p) => p.id === initialPhotoId);
     if (i >= 0) { linked.current = initialPhotoId; setOpen(i); }
     else if (galleryDay !== 'all' && albumSorted.some(p => p.id === initialPhotoId)) setGalleryDay('all');
   }, [initialPhotoId, photos, sorted, galleryDay, albumSorted]);
 
-  const setIndex = (i) => { setOpen(i); window.history.replaceState(null, '', `#/e/${event.slug}/p/${sorted[i].id}`); };
-  const close = () => { setOpen(null); window.history.replaceState(null, '', homeMode ? '#/' : `#/e/${event.slug}`); };
+  const dayQuery = christmasWeek ? christmasDayQuery(galleryDay) : '';
+  const changeGalleryDay = (day) => {
+    setSelected(new Set());
+    setGalleryDay(day);
+    if (!homeMode) go(`/e/${event.slug}${christmasDayQuery(day)}`);
+  };
+  const copyGalleryDay = async () => {
+    const url = new URL(`e/${event.slug}${dayQuery}`, new URL(SITE.base, SITE.origin)).href;
+    try { await navigator.clipboard.writeText(url); showToast('Link copied.'); }
+    catch { window.prompt('Copy this link', url); }
+  };
+  const setIndex = (i) => { setOpen(i); window.history.replaceState(null, '', `#/e/${event.slug}/p/${sorted[i].id}${dayQuery}`); };
+  const close = () => { setOpen(null); window.history.replaceState(null, '', homeMode ? '#/' : `#/e/${event.slug}${dayQuery}`); };
 
   const toggleLike = async (p) => {
     const was = liked.has(p.id);
@@ -1296,14 +1310,18 @@ function EventPage({ event, events, homeMode = false, canMove, owner, profile, a
           {christmasWeek && <div style={{ marginBlock: '1rem' }}>
             <span className="eyebrow">Browse by day</span>
             <div className="sort" style={{ flexWrap: 'wrap', borderRadius: 16 }} role="group" aria-label="Four Days of Christmas">
-              <button className={galleryDay === 'all' ? 'on' : ''} aria-pressed={galleryDay === 'all'} onClick={() => { setSelected(new Set()); setGalleryDay('all'); }}>All days{photos && ` · ${albumVisible.length}`}</button>
+              <button className={galleryDay === 'all' ? 'on' : ''} aria-pressed={galleryDay === 'all'} onClick={() => changeGalleryDay('all')}>All days{photos && ` · ${albumVisible.length}`}</button>
               {CHRISTMAS_WEEK_DAYS.map(([date, day, classes]) => (
                 <button key={date} className={galleryDay === date ? 'on' : ''} aria-pressed={galleryDay === date}
-                  onClick={() => { setSelected(new Set()); setGalleryDay(date); }}>
+                  onClick={() => changeGalleryDay(date)}>
                   <strong>{day}</strong> · {classes}{photos && ` · ${dateIndex.countsByDay.get(date) || 0}`}
                 </button>
               ))}
             </div>
+            <button type="button" className="btn small ghost" style={{ marginTop: '.5rem' }} onClick={copyGalleryDay}>
+              <Link2 size={16} aria-hidden="true" /> {galleryDay === 'all' ? 'Copy gallery link'
+                : `Copy ${CHRISTMAS_WEEK_DAYS.find(([date]) => date === galleryDay)?.[1]} link`}
+            </button>
           </div>}
           <div className="gallery-order">
             <label>Arrange by <select aria-label="Arrange photos by" value={sort} onChange={e => setSort(e.target.value)}>
@@ -1956,7 +1974,7 @@ export default function App() {
       {route.name === 'home' && IS_SCHOOL && <CapsuleHome events={events} covers={allCovers} totals={totals} today={today} onAdd={onAdd} />}
       {route.name === 'event' && (events.length ? (
         <EventPage key={route.slug} events={events} canMove={admin} event={currentEvent} owner={owner} profile={profile} admin={admin && staffRole !== 'moderator'} pass={pass} onAdd={onAdd}
-          onNeedName={needName} onInvite={setInvite} refreshEvents={refresh} initialPhotoId={route.photoId} today={today} showToast={showToast} />
+          onNeedName={needName} onInvite={setInvite} refreshEvents={refresh} initialPhotoId={route.photoId} initialGalleryDay={route.galleryDay} today={today} showToast={showToast} />
       ) : <div className="shell page"><p className="empty">Loading…</p></div>)}
       {route.name === 'activity' && <ActivityPage category={route.category} events={events} covers={allCovers} today={today} onAdd={onAdd} onSuggest={() => setSuggesting(true)} />}
       {route.name === 'community' && <CommunityPage rewardVersion={rewardVersion} key={route.eventId} events={events} eventId={route.eventId} owner={owner} />}
